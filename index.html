@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEOS Interco Prototypes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="shared/geos-base.css">
+<style>
+  .w { max-width: 1000px; margin: 0 auto; padding: 32px 16px; }
+  h1 { color: var(--geos-primary); margin: 0; } p.s { color: var(--muted); }
+  .g { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-top: 20px; }
+  a.c { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; color: inherit; text-decoration: none; transition: .15s; }
+  a.c:hover { border-color: var(--geos-primary); box-shadow: 0 6px 18px rgba(18,80,122,.12); }
+  a.c .n { font-size: 30px; font-weight: 900; color: var(--geos-accent); } a.c h3 { margin: 4px 0; } a.c p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+  a.c .best { font-size: 12px; }
+  ul { color: var(--muted); font-size: 13px; }
+</style></head><body><div class="w">
+<h1>GÉOS · Interco — 5 prototypes d'interface</h1>
+<p class="s">Même jeu de données fictif et mêmes règles (docs/SPEC.md) dans les 5 : 5 catégories interco + reclassement, filtres date / compagnie / bureau / projet / statut, honoraires = Salaire × Heures × majoration (1.75 configurable), regroupement Bureau + Secteur, aperçu Facture + Bill, export Excel, indicateur « Facturé » mis à jour.</p>
+<div class="g">
+  <a class="c" href="1-clean-sidebar.html"><div class="n">1</div><h3>GEOS Clean Sidebar</h3><p>Menu latéral par catégorie (+ Reclassement, Historique, Paramètres), filtres, KPI, tableau.</p><div class="best">👍 Plus proche de la spec (onglets) · familier Creator</div></a>
+  <a class="c" href="2-dashboard-tiles.html"><div class="n">2</div><h3>Dashboard Tiles</h3><p>Tuiles de montants par catégorie, barres par direction, par bureau, vue Détail / Sommaire.</p><div class="best">👍 Vue d'ensemble rapide pour la gestion</div></a>
+  <a class="c" href="3-split-pane.html"><div class="n">3</div><h3>Split Pane</h3><p>À gauche les lignes de facture (Direction → Bureau × Secteur), à droite les lignes sources.</p><div class="best">👍 Facturer groupe par groupe, contrôle fin</div></a>
+  <a class="c" href="4-wizard-stepper.html"><div class="n">4</div><h3>Wizard Stepper</h3><p>Sélection → Validation → Aperçu Books → Terminé, guidé pas à pas.</p><div class="best">👍 Moins d'erreurs, idéal utilisateur occasionnel</div></a>
+  <a class="c" href="5-compact-table.html"><div class="n">5</div><h3>Compact Table</h3><p>Une grille dense, toutes catégories, tri, regroupement, barre d'action fixe.</p><div class="best">👍 Volume élevé, style Excel pour Nathalie</div></a>
+</div>
+<p class="s" style="margin-top:24px">À tester dans chaque prototype : cocher des lignes → Facturer → aperçu → Confirmer (les lignes passent à « Facturé ») ; changer la majoration ; Export Excel ; lignes rouges = anomalies non facturables.</p>
+</div></body></html>

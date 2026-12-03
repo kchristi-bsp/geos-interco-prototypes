@@ -1,0 +1,69 @@
+/* GEOS base tokens shared by all prototypes */
+:root {
+  --geos-primary: #12507a;      /* GÉOS deep blue */
+  --geos-primary-600: #0d3f61;
+  --geos-accent: #1bbc9b;       /* from .ds conditional formatting */
+  --geos-danger: #e84c3d;       /* from .ds conditional formatting */
+  --geos-warn: #f0a202;
+  --geos-sag: #7b4fd6;          /* Saguenay company */
+  --geos-qc: #12507a;           /* Québec company */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --border: #dde3ea;
+  --text: #1d2733;
+  --muted: #6b7785;
+  --radius: 8px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Lato", system-ui, sans-serif; }
+button { font: inherit; cursor: pointer; }
+input, select { font: inherit; color: inherit; }
+.money { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.st-À { background: #e6f4ff; color: #0b5cad; }
+.st-F { background: #e3f8f2; color: #0e8a6f; }
+.st-A { background: #fdeceb; color: #b3261e; }
+.co-SAG { color: var(--geos-sag); font-weight: 700; }
+.co-QC-LV { color: var(--geos-qc); font-weight: 700; }
+.btn { border: 1px solid var(--border); background: var(--surface); padding: 7px 14px; border-radius: 6px; }
+.btn:hover { border-color: var(--geos-primary); }
+.btn.primary { background: var(--geos-primary); border-color: var(--geos-primary); color: #fff; font-weight: 700; }
+.btn.primary:hover { background: var(--geos-primary-600); }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.proto-tag { position: fixed; right: 12px; bottom: 12px; background: #1d2733; color: #fff; font-size: 12px; padding: 6px 10px; border-radius: 6px; opacity: .85; z-index: 99; }
+.proto-tag a { color: #9fe3d3; }
+/* modal */
+.modal-bg { position: fixed; inset: 0; background: rgba(15, 25, 40, .45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal { background: var(--surface); border-radius: 10px; width: min(860px, 100%); max-height: 88vh; overflow: auto; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.modal header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.modal header h3 { margin: 0; }
+.modal .body { padding: 16px 20px; }
+.modal footer { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+.doc { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 14px; overflow: hidden; }
+.doc h4 { margin: 0; padding: 10px 14px; background: #f2f6fa; display: flex; justify-content: space-between; }
+.doc table { width: 100%; border-collapse: collapse; }
+.doc td, .doc th { padding: 6px 14px; border-top: 1px solid var(--border); font-size: 13px; text-align: left; }
+.doc tfoot td { font-weight: 900; }
+.toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #0e8a6f; color: #fff; padding: 10px 18px; border-radius: 8px; z-index: 60; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+
+/* ---- Smoothness: light transitions, no layout thrash ---- */
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+.btn, button { transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .08s ease; }
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn.primary:not(:disabled) { box-shadow: 0 2px 6px rgba(18,80,122,.25); }
+tbody tr { transition: background-color .12s ease; }
+tbody tr td { transition: background-color .12s ease; }
+tr.is-sel td { background: #eaf4fc !important; }
+input[type="checkbox"] { accent-color: var(--geos-primary); width: 15px; height: 15px; cursor: pointer; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--geos-accent); outline-offset: 1px; }
+.fade-in { animation: geosFade .18s ease-out; }
+@keyframes geosFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.modal-bg { animation: geosBg .15s ease-out; }
+.modal { animation: geosPop .18s cubic-bezier(.2,.8,.3,1); }
+@keyframes geosBg { from { opacity: 0; } to { opacity: 1; } }
+@keyframes geosPop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.toast { animation: geosToast .25s ease-out; }
+@keyframes geosToast { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.num-anim { transition: color .2s ease; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
