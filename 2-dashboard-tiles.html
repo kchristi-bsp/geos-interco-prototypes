@@ -3,12 +3,14 @@
 <title>GEOS Interco — Dashboard Tiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612032141">
 <style>
   body { font-size: 13px; }
   header.top { background: linear-gradient(120deg, var(--geos-primary), #1a6f8f); color: #fff; padding: 10px 20px 46px; }
   .hrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  header.top h1 { margin: 2px 0 0; font-size: 18px; } header.top p { margin: 2px 0 0; color: #cde3f1; font-size: 12px; }
+  header.top h1 { margin: 0; font-size: 18px; } header.top p { margin: 0; color: #cde3f1; font-size: 12px; }
+  .hl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header.top .subline { margin-top: 6px; }
   .fl { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
   .fl input, .fl select { border: 0; border-radius: 6px; padding: 5px 8px; font-size: 12.5px; background: rgba(255,255,255,.95); color: var(--text); }
   .fl .ro { background: rgba(255,255,255,.16); color: #fff; }
@@ -60,13 +62,13 @@
   @media (max-width: 620px) { .tiles { grid-template-columns: 1fr 1fr; } .wrapc, header.top { padding-left: 16px; padding-right: 16px; } }
 </style>
 </head><body>
-<header class="top">
-  <div class="hrow"><a class="back" href="index.html">← Retour aux prototypes</a><span class="ro" title="Défini dans Creator › Paramètres (Pourcentage_PSI). Non modifiable depuis le widget.">🔒 Majoration <b id="mkv"></b></span></div>
-  <h1>GÉOS · Tableau de bord Interco</h1><p>Québec (QC-LV : Québec, Montréal, Drummondville) ⇄ Saguenay (SAG)</p>
+<header class="top on-dark">
+  <div class="hrow"><div class="hl"><a class="back" href="index.html">← Retour aux prototypes</a><h1>GÉOS · Tableau de bord Interco</h1></div></div>
+  <div class="subline"><p id="coline"></p><span id="mkv"></span></div>
   <div class="fl" id="fl"></div></header>
 <div class="wrapc"><div class="tiles" id="tiles"></div><div class="row2" id="row2"></div><div class="panel tablep" id="tbl"></div></div>
 <div class="proto-tag">Prototype 2 · Dashboard Tiles · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js"></script><script src="shared/geos-ui.js"></script><script src="shared/geos-export.js"></script>
+<script src="shared/geos-data.js?v=202612032141"></script><script src="shared/geos-ui.js?v=202612032141"></script><script src="shared/geos-export.js?v=202612032141"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX;
 let cat = "HF_PROJ", mode = "detail", sel = new Set(), rows = [];
@@ -79,45 +81,14 @@ const ICONS = {
 };
 const CAT_ICON = { HF_PROJ: "clock", HF_ADMIN: "clock", EXP_PROJ: "receipt", EXP_ADMIN: "receipt", SUP_ADMIN: "truck" };
 
-/* ---------- column model (list + export) ---------- */
-const money = (n) => G.money(n);
-function columnsFor(c) {
-  const hf = c.startsWith("HF");
-  return [
-    { key: "status", label: "Statut", def: true, locked: true, get: (r) => r.status, html: (r) => U.statusPill(r.status) },
-    { key: "date", label: "Date", def: true, get: (r) => r.date },
-    { key: "employee", label: c === "SUP_ADMIN" ? "Fournisseur" : "Employé", def: true, get: (r) => r.supplier || r.employee },
-    { key: "empOffice", label: c === "SUP_ADMIN" ? "Bureau vendeur" : "Bureau employé", def: false, get: (r) => r.empOffice },
-    { key: "project", label: "Projet", def: true, get: (r) => r.project },
-    { key: "projectName", label: "Nom du projet", def: false, get: (r) => r.projectName },
-    { key: "office", label: "Bureau projet", def: true, get: (r) => r.office },
-    { key: "sector", label: "Secteur", def: true, get: (r) => r.sector || "—" },
-    ...(hf ? [
-      { key: "hours", label: "Heures", def: true, get: (r) => r.hours },
-      { key: "wage", label: "Salaire horaire", def: true, get: (r) => r.wage, html: (r) => money(r.wage) },
-      { key: "markup", label: "Majoration", def: false, get: () => G.settings.markup },
-    ] : [
-      { key: "description", label: "Description", def: false, get: (r) => r.description },
-    ]),
-    { key: "account", label: "Compte", def: !hf, get: (r) => r.account },
-    { key: "direction", label: "Direction", def: true, get: (r) => r.direction, html: (r) => U.dirHtml(r) },
-    { key: "amount", label: "Montant", def: true, locked: true, num: true, get: (r) => r.amount, html: (r) => money(r.amount) },
-    { key: "anomalies", label: "Anomalie", def: false, get: (r) => U.anomalyText(r) },
-    { key: "invoiceNo", label: "N° facture", def: false, get: (r) => r.invoiceNo || "" },
-  ];
-}
-const visibleByCat = {};
-function visibleFor(c) {
-  if (!visibleByCat[c]) {
-    let saved = null; try { saved = JSON.parse(localStorage.getItem("geos.cols." + c)); } catch (e) {}
-    visibleByCat[c] = new Set(saved || columnsFor(c).filter((x) => x.def).map((x) => x.key));
-  }
-  return visibleByCat[c];
-}
-const saveVisible = () => { try { localStorage.setItem("geos.cols." + cat, JSON.stringify([...visibleFor(cat)])); } catch (e) {} };
+/* ---------- columns: shared model (eye menu + export) ---------- */
+const columnsFor = (c) => X.columnsFor(c);
+const visibleFor = (c) => X.visibleFor("p2", c);
+const saveVisible = () => visibleFor(cat).save();
 
 /* ---------- header filters (built once) ---------- */
-$("#mkv").textContent = "× " + G.settings.markup.toFixed(2).replace(".", ",");
+$("#mkv").outerHTML = X.markupBadge();
+$("#coline").textContent = X.COMPANIES_LINE;
 $("#fl").innerHTML = `<input type="date" data-f="from" value="${f.from}" aria-label="Du"><input type="date" data-f="to" value="${f.to}" aria-label="Au">
   <select data-f="company" aria-label="Compagnie"><option value="ALL">Toutes compagnies</option><option value="QC-LV">Québec</option><option value="SAG">Saguenay</option></select>
   <select data-f="office" aria-label="Bureau"><option value="ALL">Tous bureaux</option>${Object.keys(G.OFFICES).map(o=>`<option>${o}</option>`).join("")}</select>
@@ -131,9 +102,9 @@ $("#fl").addEventListener("input", (e) => { if (e.target.dataset.f === "q") { f.
 /* ---------- list shell (built once) ---------- */
 $("#tbl").innerHTML = `<div class="bar">
     <div class="bl"><div class="seg"><button class="on" data-m="detail">Détail</button><button data-m="sum">Sommaire Bureau × Secteur</button></div><span class="count" id="count"></span></div>
-    <div class="br"><button class="btn" id="cols" title="Afficher / masquer les colonnes">${X.EYE} Colonnes</button><button class="btn" id="xls">${X.DL} Exporter</button><button class="btn primary" id="bill"></button></div></div>
+    <div class="br"><button class="btn" id="xls">${X.DL} Exporter</button><button class="btn primary" id="bill"></button></div></div>
   <div class="tbl"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
-  <div class="tfoot" id="tfoot"></div>`;
+`;
 
 function renderAll() {
   const all = G.enrich();
@@ -165,15 +136,13 @@ function renderTable(catRows) {
   rows = catRows || G.applyFilters(G.enrich(), { ...f, cat });
   const visible = new Set(rows.map(r => r.id)); sel.forEach(id => { if (!visible.has(id)) sel.delete(id); });
   document.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === mode));
-  $("#cols").hidden = mode !== "detail";
   const tb = $("#tb");
   tb.classList.remove("fade-in"); void tb.offsetWidth; tb.classList.add("fade-in");
   if (mode === "detail") {
-    const vis = visibleFor(cat);
-    const cols = columnsFor(cat).filter(c => vis.has(c.key));
-    $("#th").innerHTML = `<tr><th><input type="checkbox" id="all" aria-label="Tout sélectionner"></th>${cols.map(c=>`<th class="${c.num?"money":""}">${c.label}</th>`).join("")}</tr>`;
-    tb.innerHTML = rows.map(r=>`<tr class="${r.status==="Anomalie"?"anom":""}${sel.has(r.id)?" is-sel":""}" title="${U.esc(U.anomalyText(r))}"><td><input type="checkbox" data-id="${r.id}" ${sel.has(r.id)?"checked":""} ${r.status!=="À facturer"?"disabled":""}></td>${cols.map(c=>`<td class="${c.num?"money":""}">${c.html ? c.html(r) : U.esc(c.get(r) ?? "")}</td>`).join("")}</tr>`).join("")
-      || `<tr><td colspan="${cols.length+1}" style="text-align:center;padding:24px;color:var(--muted)">Aucun enregistrement</td></tr>`;
+    const cols = X.shown(cat, visibleFor(cat));
+    $("#th").innerHTML = `<tr><th><input type="checkbox" id="all" aria-label="Tout sélectionner"></th>${X.headCells(cols)}</tr>`;
+    tb.innerHTML = rows.map(r=>`<tr class="${r.status==="Anomalie"?"anom":""}${sel.has(r.id)?" is-sel":""}" title="${U.esc(U.anomalyText(r))}"><td><input type="checkbox" data-id="${r.id}" ${sel.has(r.id)?"checked":""} ${r.status!=="À facturer"?"disabled":""}></td>${X.rowCells(cols, r)}</tr>`).join("")
+      || `<tr><td colspan="${cols.length+2}" style="text-align:center;padding:24px;color:var(--muted)">Aucun enregistrement</td></tr>`;
   } else {
     const groups = G.buildDocs(rows).flatMap(d => d.groups.map(g => ({ d, g })));
     $("#th").innerHTML = `<tr><th>Direction</th><th>Bureau</th><th>Secteur</th><th>Compte</th><th>Lignes</th><th class=money>Montant</th></tr>`;
@@ -187,10 +156,7 @@ function updateSel() {
   const billable = rows.filter(r => r.status === "À facturer");
   const anomalies = rows.filter(r => r.status === "Anomalie").length;
   const groups = mode === "sum" ? G.buildDocs(rows).reduce((n, d) => n + d.groups.length, 0) : 0;
-  $("#count").innerHTML = mode === "sum"
-    ? `<b>${groups}</b> groupe${groups>1?"s":""} · <b>${billable.length}</b> enregistrements facturables`
-    : `<b>${rows.length}</b> enregistrement${rows.length>1?"s":""}${sel.size ? ` · <b>${sel.size}</b> sélectionné${sel.size>1?"s":""}` : ""}`;
-  $("#tfoot").innerHTML = `<span>Affichage de ${rows.length} enregistrement${rows.length>1?"s":""} · ${billable.length} à facturer · ${anomalies} en anomalie</span><span>Total à facturer <b style="color:var(--text)">${G.money(billable.reduce((s,r)=>s+r.amount,0))}</b></span>`;
+  $("#count").innerHTML = X.countText(mode === "sum" ? groups : rows.length);
   const b = $("#bill");
   if (mode === "sum") { b.disabled = !billable.length; b.textContent = "Facturer tout"; return; }
   b.disabled = !sel.size;
@@ -203,9 +169,9 @@ $("#tiles").addEventListener("click", (e) => { const t = e.target.closest("[data
 $("#row2").addEventListener("click", (e) => { if (e.target.closest("#rcbtn")) U.openPreview(G.applyFilters(G.enrich(), { ...f, cat: "RECLASS" }), refresh); });
 $("#tbl").addEventListener("click", (e) => {
   const m = e.target.closest("[data-m]"); if (m && m.dataset.m !== mode) { mode = m.dataset.m; return renderTable(rows); }
-  const cb = e.target.closest("#cols");
+  const cb = e.target.closest("[data-colpick]");
   if (cb) { e.stopPropagation(); return X.columnMenu(cb, columnsFor(cat), visibleFor(cat), () => { saveVisible(); renderTable(rows); }); }
-  if (e.target.closest("#xls")) X.openExport({ columns: columnsFor(cat), visible: visibleFor(cat), rows, selectedIds: sel, name: "interco-" + cat.toLowerCase(), title: "GÉOS Interco — " + G.catLabel(cat) });
+  if (e.target.closest("#xls")) X.openExport({ anchor: e.target.closest("button"), columns: columnsFor(cat), visible: visibleFor(cat), rows, selectedIds: sel, name: "interco-" + cat.toLowerCase(), title: "GÉOS Interco — " + G.catLabel(cat) });
   if (e.target.closest("#bill")) U.openPreview(mode === "sum" ? rows : rows.filter(r => sel.has(r.id)), () => { sel.clear(); refresh(); });
 });
 $("#tbl").addEventListener("change", (e) => {

@@ -3,63 +3,63 @@
 <title>GEOS Interco — Compact Table</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612032141">
 <style>
-  body { font-size: 12.5px; }
-  .top { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #1d2733; color: #fff; flex-wrap: wrap; }
-  .top b { margin-right: 10px; letter-spacing: .4px; }
-  .top input, .top select { border: 1px solid #3a4756; background: #2a3644; color: #fff; border-radius: 4px; padding: 4px 6px; font-size: 12px; }
+  html, body { height: 100%; } body { font-size: 12.5px; display: flex; flex-direction: column; }
+  .hd { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #1d2733; color: #fff; flex-wrap: wrap; }
+  .hd h1 { margin: 0; font-size: 14px; letter-spacing: .4px; white-space: nowrap; }
+  .hd .subline p { margin: 0; color: #b9c6d3; font-size: 12px; }
+  .top { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #263240; flex-wrap: wrap; }
+  .top input, .top select { border: 1px solid #3a4756; background: #2f3c4b; color: #fff; border-radius: 4px; padding: 4px 6px; font-size: 12px; }
+  .top input::placeholder { color: #9aa8b6; }
   .chips { display: flex; gap: 4px; padding: 6px 12px; background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; align-items: center; }
   .chips button { border: 1px solid var(--border); background: #fff; border-radius: 4px; padding: 2px 8px; font-size: 12px; }
   .chips button.on { background: var(--geos-primary); color: #fff; border-color: var(--geos-primary); }
   .chips .sp { flex: 1; }
-  .tw { overflow: auto; height: calc(100vh - 128px); overscroll-behavior: contain; }
+  .tw { flex: 1; overflow: auto; overscroll-behavior: contain; min-height: 0; }
   table { width: 100%; border-collapse: collapse; }
-  th { position: sticky; top: 0; background: #eef2f6; text-align: left; padding: 5px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .3px; color: #4b5866; border-bottom: 1px solid var(--border); cursor: pointer; white-space: nowrap; z-index: 1; }
-  th.sorted::after { content: " ▾"; }
+  th { position: sticky; top: 0; background: #eef2f6; text-align: left; padding: 5px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .3px; color: #4b5866; border-bottom: 1px solid var(--border); white-space: nowrap; z-index: 1; }
+  th[data-s] { cursor: pointer; } th[data-s]:hover { color: var(--geos-primary); }
+  th.sorted::after { content: " ▾"; } th.sorted.asc::after { content: " ▴"; }
+  th.colpick { background: #eef2f6; }
   td { padding: 3px 8px; border-bottom: 1px solid #eef1f4; white-space: nowrap; }
-  tr:hover td { background: #f3f8fc; } tr.anom td { background: #fff6f5; } tr.done td { color: #8a96a3; }
+  tbody tr:hover td { background: #f3f8fc; } tr.anom td { background: #fff6f5; } tr.done td { color: #8a96a3; }
   tr.grp td { background: #e8eef4; font-weight: 900; color: var(--geos-primary); }
-  .cat { font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 3px; background: #eef2f6; color: #4b5866; }
-  .cat.HF_PROJ { background: #e0edf8; color: #12507a; } .cat.EXP_PROJ { background: #e4f6ef; color: #0e8a6f; } .cat.HF_ADMIN { background: #ece6fa; color: #5b3aa8; } .cat.EXP_ADMIN { background: #fdf0dc; color: #9a6200; } .cat.SUP_ADMIN { background: #fbe7e5; color: #a33a2f; } .cat.RECLASS { background: #fff3c4; color: #7a5a00; }
   .pill { font-size: 10.5px; padding: 0 6px; }
-  .foot { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 14px; align-items: center; padding: 8px 12px; background: var(--surface); border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .foot { display: flex; gap: 10px; align-items: center; padding: 7px 12px; background: var(--surface); border-top: 1px solid var(--border); flex-wrap: wrap; }
   .foot .sp { flex: 1; }
   .btn { padding: 4px 10px; font-size: 12px; }
 </style>
 </head><body>
+<div class="hd on-dark"><a class="back" href="index.html">← Retour aux prototypes</a><h1>GÉOS ▸ INTERCO</h1><div class="subline" id="subline"></div></div>
 <div class="top" id="top"></div>
 <div class="chips" id="chips"></div>
-<div class="tw"><table id="t"></table></div>
+<div class="tw"><table id="t"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
 <div class="foot" id="foot"></div>
 <div class="proto-tag" style="bottom:50px">Prototype 5 · Compact Table · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js"></script><script src="shared/geos-ui.js"></script>
+<script src="shared/geos-data.js?v=202612032141"></script><script src="shared/geos-ui.js?v=202612032141"></script><script src="shared/geos-export.js?v=202612032141"></script>
 <script>
-const G = GEOS, U = GEOSUI;
+const G = GEOS, U = GEOSUI, X = GEOSX;
 const cats = new Set([...G.CATS.map(c=>c.key), "RECLASS"]);
 let sel = new Set(), sortK = "date", sortD = -1, groupBy = "none", rows = [];
 const f = { from: "2026-09-01", to: "2026-11-30", company: "ALL", office: "ALL", status: "ALL", direction: "ALL", q: "" };
-const SHORT = Object.fromEntries([...G.CATS.map(c=>[c.key,c.short]), ["RECLASS","RECL"]]);
-const COLS = [["cat","Cat."],["status","Statut"],["date","Date"],["employee","Employé/Fourn."],["empOffice","Bur. emp."],["project","Projet"],["office","Bur. projet"],["sector","Secteur"],["account","Compte"],["hours","H"],["wage","Taux"],["direction","Direction"],["amount","Montant"],["invoiceNo","Facture"]];
 const $ = (s) => document.querySelector(s);
+const vis = () => X.visibleFor("p5", "MIXED");
+const ALLCOLS = X.columnsFor("MIXED");
 
-/* ---------- toolbar + chips: built once ---------- */
-$("#top").innerHTML = `<a class="back" href="index.html">← Prototypes</a><b>GÉOS ▸ INTERCO</b>
-  <input type="date" data-f="from" value="${f.from}" aria-label="Du"><input type="date" data-f="to" value="${f.to}" aria-label="Au">
-  <select data-f="company"><option value="ALL">Cie: toutes</option><option value="QC-LV">QC-LV</option><option value="SAG">SAG</option></select>
-  <select data-f="office"><option value="ALL">Bureau: tous</option>${Object.keys(G.OFFICES).map(o=>`<option>${o}</option>`).join("")}</select>
-  <select data-f="direction"><option value="ALL">Dir: les deux</option>${G.DIRECTIONS.map(d=>`<option>${d}</option>`).join("")}</select>
-  <select data-f="status">${["ALL","À facturer","Anomalie","Facturé"].map(s=>`<option value="${s}">${s==="ALL"?"Statut: tous":s}</option>`).join("")}</select>
-  <input data-f="q" placeholder="Recherche…" style="flex:1;min-width:120px" autocomplete="off">
-  <span class="ro" title="Défini dans Creator › Paramètres (Pourcentage_PSI). Non modifiable depuis le widget." style="background:#2a3644">🔒 Majoration <b>× ${G.settings.markup.toFixed(2).replace(".", ",")}</b></span>`;
+/* ---------- header, filters, chips: built once ---------- */
+$("#subline").innerHTML = `<p>${X.COMPANIES_LINE}</p>${X.markupBadge()}`;
+$("#top").innerHTML = `<input type="date" data-f="from" value="${f.from}" aria-label="Du"><input type="date" data-f="to" value="${f.to}" aria-label="Au">
+  <select data-f="company" aria-label="Compagnie"><option value="ALL">Cie : toutes</option><option value="QC-LV">QC-LV</option><option value="SAG">SAG</option></select>
+  <select data-f="office" aria-label="Bureau"><option value="ALL">Bureau : tous</option>${Object.keys(G.OFFICES).map(o=>`<option>${o}</option>`).join("")}</select>
+  <select data-f="direction" aria-label="Direction"><option value="ALL">Direction : les deux</option>${G.DIRECTIONS.map(d=>`<option>${d}</option>`).join("")}</select>
+  <select data-f="status" aria-label="Statut">${["ALL","À facturer","Anomalie","Facturé"].map(s=>`<option value="${s}">${s==="ALL"?"Statut : tous":s}</option>`).join("")}</select>
+  <input data-f="q" placeholder="Recherche…" style="flex:1;min-width:120px" autocomplete="off" aria-label="Recherche">`;
 $("#chips").innerHTML = [...G.CATS.map(c=>[c.key,c.label]), ["RECLASS","Reclassement"]].map(([k,l]) => `<button class="on" data-c="${k}">${l}</button>`).join("") +
   `<span class="sp"></span>Grouper : ${[["none","Aucun"],["cat","Catégorie"],["direction","Direction"],["tag","Bureau + Secteur"]].map(([k,l])=>`<button class="${groupBy===k?"on":""}" data-g="${k}">${l}</button>`).join("")}`;
-$("#t").innerHTML = `<thead><tr><th><input type="checkbox" id="all" aria-label="Tout sélectionner"></th>${COLS.map(([k,l])=>`<th data-s="${k}">${l}</th>`).join("")}</tr></thead><tbody id="tb"></tbody>`;
 
 const refresh = U.frame(() => renderRows());
-$("#top").addEventListener("change", (e) => {
-  const k = e.target.dataset.f; if (k && k !== "q") { f[k] = e.target.value; refresh(); }
-});
+$("#top").addEventListener("change", (e) => { const k = e.target.dataset.f; if (k && k !== "q") { f[k] = e.target.value; refresh(); } });
 const onSearch = U.debounce(refresh, 160);
 $("#top").addEventListener("input", (e) => { if (e.target.dataset.f === "q") { f.q = e.target.value; onSearch(); } });
 $("#chips").addEventListener("click", (e) => {
@@ -68,6 +68,8 @@ $("#chips").addEventListener("click", (e) => {
   if (g) { groupBy = g.dataset.g; document.querySelectorAll("[data-g]").forEach(b => b.classList.toggle("on", b === g)); refresh(); }
 });
 $("#t").addEventListener("click", (e) => {
+  const p = e.target.closest("[data-colpick]");
+  if (p) { e.stopPropagation(); return X.columnMenu(p, ALLCOLS, vis(), () => { vis().save(); renderRows(); }); }
   const h = e.target.closest("[data-s]"); if (!h) return;
   sortD = sortK === h.dataset.s ? -sortD : -1; sortK = h.dataset.s; refresh();
 });
@@ -83,41 +85,38 @@ $("#t").addEventListener("change", (e) => {
 
 /* ---------- rows ---------- */
 function renderRows() {
+  const cols = X.shown("MIXED", vis());
+  const sc = ALLCOLS.find(c => c.key === sortK) || ALLCOLS[1];
   rows = G.applyFilters(G.enrich(), f).filter(r => cats.has(r.cat))
-    .sort((a, b) => { const x = a[sortK] ?? "", y = b[sortK] ?? ""; return (x > y ? 1 : x < y ? -1 : 0) * sortD; });
+    .sort((a, b) => { const x = sc.get(a) ?? "", y = sc.get(b) ?? ""; return (x > y ? 1 : x < y ? -1 : 0) * sortD; });
   const visible = new Set(rows.map(r => r.id)); sel.forEach(id => { if (!visible.has(id)) sel.delete(id); });
-  document.querySelectorAll("[data-s]").forEach(h => h.classList.toggle("sorted", h.dataset.s === sortK));
+  $("#th").innerHTML = `<tr><th><input type="checkbox" id="all" aria-label="Tout sélectionner"></th>${cols.map(c=>`<th data-s="${c.key}" class="${c.num?"money ":""}${sortK===c.key?"sorted"+(sortD>0?" asc":""):""}">${U.esc(c.label)}</th>`).join("")}<th class="colpick"><button type="button" class="colbtn" data-colpick title="Choisir les colonnes" aria-label="Choisir les colonnes">${X.COLS_ICON}</button></th></tr>`;
   const gkey = (r) => groupBy === "cat" ? G.catLabel(r.cat) : groupBy === "direction" ? r.direction : groupBy === "tag" ? `${r.office} · ${r.sector || "—"}` : "";
-  const sums = {}; rows.forEach(r => { const k = gkey(r); if (r.status === "À facturer") sums[k] = G.round2((sums[k]||0) + r.amount); });
+  const counts = {}; rows.forEach(r => { const k = gkey(r); counts[k] = (counts[k] || 0) + 1; });
   const ordered = groupBy === "none" ? rows : [...rows].sort((a,b) => gkey(a).localeCompare(gkey(b)));
   const out = []; let last = null;
   for (const r of ordered) {
     const k = gkey(r);
-    if (groupBy !== "none" && k !== last) { out.push(`<tr class="grp"><td colspan="${COLS.length+1}">${U.esc(k)} — à facturer ${G.money(sums[k])}</td></tr>`); last = k; }
-    out.push(`<tr class="${r.status==="Anomalie"?"anom":r.status==="Facturé"?"done":""}${sel.has(r.id)?" is-sel":""}" title="${U.esc(U.anomalyText(r))}"><td><input type="checkbox" data-id="${r.id}" ${sel.has(r.id)?"checked":""} ${r.status!=="À facturer"?"disabled":""}></td>
-      <td><span class="cat ${r.cat}">${SHORT[r.cat]}</span></td><td>${U.statusPill(r.status)}</td><td>${r.date}</td><td>${U.esc(r.supplier||r.employee)}</td><td>${r.empOffice}</td><td>${r.project}</td><td>${r.office}</td><td>${r.sector||"—"}</td><td>${U.esc(r.account)}</td>
-      <td>${r.hours??""}</td><td>${r.wage!=null?r.wage.toFixed(2):""}</td><td>${U.dirHtml(r)}</td><td class=money>${G.money(r.amount)}</td><td>${r.invoiceNo||""}</td></tr>`);
+    if (groupBy !== "none" && k !== last) { out.push(`<tr class="grp"><td colspan="${cols.length+2}">${U.esc(k)} — ${X.countText(counts[k])}</td></tr>`); last = k; }
+    out.push(`<tr class="${r.status==="Anomalie"?"anom":r.status==="Facturé"?"done":""}${sel.has(r.id)?" is-sel":""}" title="${U.esc(U.anomalyText(r))}"><td><input type="checkbox" data-id="${r.id}" ${sel.has(r.id)?"checked":""} ${r.status!=="À facturer"?"disabled":""}></td>${X.rowCells(cols, r)}</tr>`);
   }
   const tb = $("#tb");
-  tb.innerHTML = out.join("") || `<tr><td colspan=20 style="padding:20px;text-align:center">Aucune ligne</td></tr>`;
+  tb.innerHTML = out.join("") || `<tr><td colspan="${cols.length+2}" style="padding:20px;text-align:center">Aucun enregistrement</td></tr>`;
   tb.classList.remove("fade-in"); void tb.offsetWidth; tb.classList.add("fade-in");
   renderFoot();
 }
 
-/* ---------- footer: totals + selection ---------- */
+/* ---------- footer: count + actions ---------- */
 $("#foot").addEventListener("click", (e) => {
-  if (e.target.closest("#xls")) G.exportXlsx(rows, "interco-compact");
+  if (e.target.closest("#xls")) X.openExport({ anchor: e.target.closest("button"), columns: ALLCOLS, visible: vis(), rows, selectedIds: sel, name: "interco-compact", title: "GÉOS Interco — Toutes catégories" });
   if (e.target.closest("#bill")) U.openPreview(rows.filter(r => sel.has(r.id)), () => { sel.clear(); refresh(); });
 });
 function renderFoot() {
-  const t = G.totals(rows);
   const billable = rows.filter(r => r.status === "À facturer");
   const amt = rows.reduce((a, r) => a + (sel.has(r.id) ? r.amount : 0), 0);
-  $("#foot").innerHTML = `<span><b>${rows.length}</b> lignes</span><span>SAG→QC-LV <b class="co-SAG">${G.money(t.byDir["SAG→QC-LV"])}</b></span><span>QC-LV→SAG <b class="co-QC-LV">${G.money(t.byDir["QC-LV→SAG"])}</b></span>
-    <span>Reclass <b>${G.money(t.byDir["QC-LV (reclass)"])}</b></span><span>Anomalies <b style="color:var(--geos-danger)">${t.anomalies}</b></span><span class="sp"></span>
-    <span>Sélection : <b>${sel.size}</b> · <b>${G.money(amt)}</b></span>
-    <button class="btn" id="xls">⬇ Excel</button><button class="btn primary" id="bill" ${sel.size?"":"disabled"}>Facturer / Écriture</button>`;
-  const a = $("#all"); a.checked = billable.length > 0 && sel.size === billable.length; a.indeterminate = sel.size > 0 && sel.size < billable.length;
+  $("#foot").innerHTML = `<span class="count">${X.countText(rows.length)}</span><span class="sp"></span>
+    <button class="btn tbtn" id="xls">${X.DL} Exporter</button><button class="btn primary" id="bill" ${sel.size?"":"disabled"}>${sel.size ? "Facturer / Écriture · " + G.money(amt) : "Facturer / Écriture"}</button>`;
+  const a = $("#all"); if (a) { a.checked = billable.length > 0 && sel.size === billable.length; a.indeterminate = sel.size > 0 && sel.size < billable.length; }
 }
 renderRows();
 </script>
