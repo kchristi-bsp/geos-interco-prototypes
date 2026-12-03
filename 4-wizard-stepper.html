@@ -29,7 +29,7 @@
   @media (max-width: 800px) { .cats, .grid2 { grid-template-columns: 1fr 1fr; } .step small { display: none; } }
 </style>
 </head><body>
-<div class="shell"><h1>GÉOS · Assistant de facturation interco</h1><p class="sub">4 étapes guidées : choisir → valider → aperçu Books → confirmer</p>
+<div class="shell"><a class="back" href="index.html" style="margin-bottom:8px">← Retour aux prototypes</a><h1>GÉOS · Assistant de facturation interco</h1><p class="sub">4 étapes guidées : choisir → valider → aperçu Books → confirmer</p>
 <div class="steps" id="steps"></div><div class="card" id="card"></div></div>
 <div class="proto-tag">Prototype 4 · Wizard Stepper · <a href="index.html">galerie</a></div>
 <script src="shared/geos-data.js"></script><script src="shared/geos-ui.js"></script>
@@ -51,12 +51,11 @@ function render() {
       <label>Direction<select data-f="direction"><option value="ALL">Les deux</option>${G.DIRECTIONS.map(d=>`<option ${f.direction===d?"selected":""}>${d}</option>`).join("")}</select></label>
       <label>Bureau projet<select data-f="office"><option value="ALL">Tous</option>${Object.keys(G.OFFICES).map(o=>`<option ${f.office===o?"selected":""}>${o}</option>`).join("")}</select></label>
       <label>Projet<input data-f="q" value="${U.esc(f.q)}" placeholder="Q-0639"></label>
-      <label>Majoration honoraires<input type="number" step="0.05" id="mk" value="${G.settings.markup}"></label></div>
+      <label>Majoration honoraires<span class="ro" style="padding:8px 10px;border-radius:6px" title="Défini dans Creator › Paramètres. Non modifiable depuis le widget.">🔒 × ${G.settings.markup.toFixed(2).replace(".", ",")} (Paramètres)</span></label></div>
       <div class="nav"><span></span><button class="btn primary" id="next" ${cats.size?"":"disabled"}>Suivant →</button></div>`;
     c.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { cats.has(b.dataset.c) ? cats.delete(b.dataset.c) : cats.add(b.dataset.c); render(); });
     c.querySelectorAll("[data-f]").forEach(i => i.onchange = () => { f[i.dataset.f] = i.value; render(); });
     c.querySelector("#rc").onchange = (e) => { withReclass = e.target.checked; };
-    c.querySelector("#mk").onchange = (e) => { G.settings.markup = +e.target.value || 1.75; render(); };
     c.querySelector("#next").onclick = () => { sel = new Set(rowsNow().filter(r=>r.status==="À facturer").map(r=>r.id)); step = 2; render(); };
   } else if (step === 2) {
     const rows = rowsNow().filter(r => r.status !== "Facturé");

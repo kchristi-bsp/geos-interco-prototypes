@@ -44,14 +44,13 @@ let cat = "HF_PROJ", key = null, checked = new Set();
 const f = { from: "2026-09-01", to: "2026-11-30", company: "ALL", office: "ALL", q: "" };
 const gk = (r) => r.cat === "RECLASS" ? `${r.empOffice}→${r.office}|${r.account}` : `${r.direction}|${r.office}|${r.sector}|${r.account}`;
 function render() {
-  document.getElementById("tb").innerHTML = `<span class="logo">GÉOS Interco</span>
+  document.getElementById("tb").innerHTML = `<a class="back" href="index.html">← Prototypes</a><span class="logo">GÉOS Interco</span>
     <input type="date" data-f="from" value="${f.from}"><input type="date" data-f="to" value="${f.to}">
     <select data-f="company"><option value="ALL">Toutes compagnies</option><option value="QC-LV" ${f.company==="QC-LV"?"selected":""}>Québec (QC-LV)</option><option value="SAG" ${f.company==="SAG"?"selected":""}>Saguenay (SAG)</option></select>
     <select data-f="office"><option value="ALL">Tous bureaux</option>${Object.keys(G.OFFICES).map(o=>`<option ${f.office===o?"selected":""}>${o}</option>`).join("")}</select>
     <input data-f="q" placeholder="🔍 Projet / employé" value="${U.esc(f.q)}" style="flex:1;min-width:140px">
-    <span style="font-size:12px;color:var(--muted)">Majoration</span><input type="number" step="0.05" id="mk" value="${G.settings.markup}" style="width:70px">`;
+    <span class="ro" title="Défini dans Creator › Paramètres (Pourcentage_PSI). Non modifiable depuis le widget.">🔒 Majoration <b>× ${G.settings.markup.toFixed(2).replace(".", ",")}</b></span>`;
   document.querySelectorAll("[data-f]").forEach(i => i.onchange = () => { f[i.dataset.f] = i.value; key = null; render(); });
-  document.getElementById("mk").onchange = (e) => { G.settings.markup = +e.target.value || 1.75; render(); };
   document.getElementById("tabs").innerHTML = [...G.CATS.map(c=>[c.key, c.icon+" "+c.label]), ["RECLASS","⇄ Reclassement"]].map(([k,l]) => `<button class="${cat===k?"on":""}" data-c="${k}">${l}</button>`).join("");
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { cat = b.dataset.c; key = null; checked.clear(); render(); });
 

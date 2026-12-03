@@ -44,21 +44,20 @@ const COLS = [["cat","Cat."],["status","Statut"],["date","Date"],["employee","Em
 const $ = (s) => document.querySelector(s);
 
 /* ---------- toolbar + chips: built once ---------- */
-$("#top").innerHTML = `<b>GÉOS ▸ INTERCO</b>
+$("#top").innerHTML = `<a class="back" href="index.html">← Prototypes</a><b>GÉOS ▸ INTERCO</b>
   <input type="date" data-f="from" value="${f.from}" aria-label="Du"><input type="date" data-f="to" value="${f.to}" aria-label="Au">
   <select data-f="company"><option value="ALL">Cie: toutes</option><option value="QC-LV">QC-LV</option><option value="SAG">SAG</option></select>
   <select data-f="office"><option value="ALL">Bureau: tous</option>${Object.keys(G.OFFICES).map(o=>`<option>${o}</option>`).join("")}</select>
   <select data-f="direction"><option value="ALL">Dir: les deux</option>${G.DIRECTIONS.map(d=>`<option>${d}</option>`).join("")}</select>
   <select data-f="status">${["ALL","À facturer","Anomalie","Facturé"].map(s=>`<option value="${s}">${s==="ALL"?"Statut: tous":s}</option>`).join("")}</select>
   <input data-f="q" placeholder="Recherche…" style="flex:1;min-width:120px" autocomplete="off">
-  <span>×</span><input type="number" step="0.05" id="mk" value="${G.settings.markup}" style="width:56px" title="Majoration honoraires">`;
+  <span class="ro" title="Défini dans Creator › Paramètres (Pourcentage_PSI). Non modifiable depuis le widget." style="background:#2a3644">🔒 Majoration <b>× ${G.settings.markup.toFixed(2).replace(".", ",")}</b></span>`;
 $("#chips").innerHTML = [...G.CATS.map(c=>[c.key,c.label]), ["RECLASS","Reclassement"]].map(([k,l]) => `<button class="on" data-c="${k}">${l}</button>`).join("") +
   `<span class="sp"></span>Grouper : ${[["none","Aucun"],["cat","Catégorie"],["direction","Direction"],["tag","Bureau + Secteur"]].map(([k,l])=>`<button class="${groupBy===k?"on":""}" data-g="${k}">${l}</button>`).join("")}`;
 $("#t").innerHTML = `<thead><tr><th><input type="checkbox" id="all" aria-label="Tout sélectionner"></th>${COLS.map(([k,l])=>`<th data-s="${k}">${l}</th>`).join("")}</tr></thead><tbody id="tb"></tbody>`;
 
 const refresh = U.frame(() => renderRows());
 $("#top").addEventListener("change", (e) => {
-  if (e.target.id === "mk") { G.settings.markup = +e.target.value || 1.75; return refresh(); }
   const k = e.target.dataset.f; if (k && k !== "q") { f[k] = e.target.value; refresh(); }
 });
 const onSearch = U.debounce(refresh, 160);

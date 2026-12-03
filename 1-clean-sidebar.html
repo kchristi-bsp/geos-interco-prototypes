@@ -39,6 +39,7 @@
 </head><body>
 <div class="app">
   <aside>
+    <a class="back" href="index.html" style="color:#dfe9f2;margin:0 12px 12px">← Retour aux prototypes</a>
     <div class="brand">GÉOS · Interco<small>Facturation intercompagnie</small></div>
     <div class="nav-h">Catégories</div><nav class="nav" id="nav"></nav>
     <div class="nav-h">Outils</div><nav class="nav" id="nav2"></nav>
@@ -160,12 +161,12 @@ main.addEventListener("click", (e) => {
 
 function renderSettings() {
   main.innerHTML = `<div class="fade-in"><div class="head"><div><h1>Paramètres</h1><p>Parametres · Interco_Bureau · Interco_Compte_Secteur</p></div></div><br>
-  <div class="settings"><label>Majoration honoraires (multiplicateur)<input type="number" step="0.01" id="mk" value="${G.settings.markup}"><small style="font-weight:400;color:var(--muted)">Salaire horaire × Heures × majoration (défaut 1.75 = PSI 75 %)</small></label>
+  <div class="settings"><label>Majoration honoraires (lecture seule)<input id="mk" value="× ${G.settings.markup.toFixed(2)}" readonly disabled style="background:#f4f6f9;color:var(--muted)"><small style="font-weight:400;color:var(--muted)">🔒 Définie dans Creator › Paramètres (Pourcentage_PSI). Salaire horaire × Heures × majoration. Non modifiable depuis le widget.</small></label>
   <label>Date de départ interco<input type="date" id="sd" value="${G.settings.startDate}"></label>
   <label>Nom balise Bureau<input id="ot" value="${G.settings.officeTag}"></label><label>Nom balise Secteur<input id="st" value="${G.settings.sectorTag}"></label>
   <div><b>Bureaux → compagnie</b><br>${Object.entries(G.OFFICES).map(([o,v])=>`${v.prefix} · ${o} → <span class="co-${v.company}">${v.company}</span>`).join("<br>")}</div>
   <button class="btn primary" id="save">Enregistrer</button></div></div>`;
-  $("#save").onclick = () => { G.settings.markup = +$("#mk").value || 1.75; G.settings.startDate = $("#sd").value; renderNav(); U.toast("Paramètres enregistrés"); };
+  $("#save").onclick = () => { G.settings.startDate = $("#sd").value; renderNav(); U.toast("Paramètres enregistrés"); };
 }
 renderView();
 </script>
