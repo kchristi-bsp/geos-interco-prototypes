@@ -11,6 +11,7 @@
 
   const CAL = '<svg class="fi" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
   const USER = '<svg class="fi" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+  const BLD = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h1M12 8h1M16 8h1M8 12h1M12 12h1M16 12h1"/></svg>';
   const CARET = '<svg class="fc" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 
   /* ---- one popover open at a time ---- */
@@ -155,7 +156,7 @@
         const q = inp.value.trim().toLowerCase();
         shown = items.filter((i) => !q || (i.label + " " + (i.sub || "")).toLowerCase().includes(q));
         act = Math.max(0, Math.min(act, shown.length - 1));
-        list.innerHTML = shown.map((i, k) => `<button type="button" role="option" class="lp-i${i.value === v ? " sel" : ""}${k === act ? " act" : ""}" data-v="${esc(i.value)}" aria-selected="${i.value === v}"><span class="av">${esc(initials(i.label))}</span><span class="lp-t"><b>${esc(i.label)}</b>${i.sub ? `<small>${esc(i.sub)}</small>` : ""}</span>${i.value === v ? '<span class="ck">✓</span>' : ""}</button>`).join("") || `<div class="lp-e">Aucun résultat</div>`;
+        list.innerHTML = shown.map((i, k) => `<button type="button" role="option" class="lp-i${i.office ? " off" : ""}${i.value === v ? " sel" : ""}${k === act ? " act" : ""}" data-v="${esc(i.value)}" aria-selected="${i.value === v}"><span class="av">${i.office ? BLD : esc(initials(i.label))}</span><span class="lp-t"><b>${esc(i.label)}</b>${i.sub ? `<small>${esc(i.sub)}</small>` : ""}</span>${i.value === v ? '<span class="ck">✓</span>' : ""}</button>`).join("") || `<div class="lp-e">Aucun résultat</div>`;
         pop.querySelector(".lp-f").textContent = `${shown.length} enregistrement${shown.length > 1 ? "s" : ""}`;
       };
       const choose = (val) => { v = val; paint(); closeOpen(); onChange && onChange(v); };
@@ -174,9 +175,24 @@
     return { set(x) { v = x || ""; paint(); } };
   }
 
+  /* ONE employee field: lookup on the Employés table, grouped by Bureau employé.
+     Pick a bureau row → all its employees (f.empOffice); pick a person → that employee (f.employee). */
+  function employeeLookup(el, f, onChange) {
+    const emps = window.GEOS?.EMPLOYEES || [];
+    const items = [];
+    [...new Set(emps.map((e) => e.office))].sort((a, b) => a.localeCompare(b, "fr")).forEach((o) => {
+      const list = emps.filter((e) => e.office === o).sort((a, b) => a.name.localeCompare(b.name, "fr"));
+      items.push({ value: "o:" + o, label: "Bureau " + o, sub: `Tous les employés du bureau (${list.length})`, office: true });
+      list.forEach((e) => items.push({ value: "e:" + e.name, label: e.name, sub: "Bureau employé : " + o }));
+    });
+    const cur = f.employee ? "e:" + f.employee : f.empOffice && f.empOffice !== "ALL" ? "o:" + f.empOffice : "";
+    return lookup(el, { placeholder: "Employé (tous)", title: "Employés · par bureau", items, value: cur,
+      onChange: (v) => { f.employee = v.startsWith("e:") ? v.slice(2) : ""; f.empOffice = v.startsWith("o:") ? v.slice(2) : "ALL"; onChange && onChange(); } });
+  }
+
   /* employees from the Employés table (mock) → lookup items */
   const employeeItems = () => (window.GEOS?.EMPLOYEES || []).map((e) => ({ value: e.name, label: e.name, sub: "Bureau : " + e.office }))
     .sort((x, y) => x.label.localeCompare(y.label, "fr"));
 
-  window.GEOSF = { dateRange, lookup, employeeItems, closeOpen };
+  window.GEOSF = { dateRange, lookup, employeeLookup, employeeItems, closeOpen };
 })();

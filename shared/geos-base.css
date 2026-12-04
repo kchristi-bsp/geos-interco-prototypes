@@ -177,3 +177,7 @@ th { color: var(--text) !important; font-weight: 700; }
 .lp-i .ck { color: var(--geos-primary); font-weight: 900; }
 .lp-e { padding: 14px; text-align: center; color: var(--muted); }
 .lp-f { padding: 6px 12px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+.lp-i.off .av { background: #3a4654; } .lp-i.off b { color: var(--geos-primary-600); }
+.lp-i.off { margin-top: 2px; border-top: 1px solid #f0f0f0; border-radius: 0 0 6px 6px; } .lp-i.off:first-child { border-top: 0; margin-top: 0; }
+.lp-i:not(.off) { padding-left: 22px; }
