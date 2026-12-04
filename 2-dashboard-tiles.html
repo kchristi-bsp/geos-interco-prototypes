@@ -3,7 +3,7 @@
 <title>GEOS Interco — Dashboard Tiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612051300">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612051400">
 <style>
   body { font-size: 13px; }
   header.top { padding: 10px 20px 12px; }
@@ -16,12 +16,12 @@
   .wrapc { padding: 12px 20px 20px; }
   /* tiles: compact */
   .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-  .tile { background: var(--surface); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border: 2px solid transparent; text-align: left; transition: transform .18s cubic-bezier(.2,.8,.3,1), box-shadow .18s ease, border-color .12s linear, background-color .12s linear; min-width: 0; will-change: transform; position: relative; overflow: hidden; }
+  .tile { background: var(--surface); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border: 0; text-align: left; transition: transform .18s cubic-bezier(.2,.8,.3,1), box-shadow .18s ease, border-color .12s linear, background-color .12s linear; min-width: 0; will-change: transform; position: relative; overflow: hidden; }
   .tile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--geos-primary); transform: scaleX(0); transform-origin: left; transition: transform .22s cubic-bezier(.2,.8,.3,1); }
   .tile.on::after { transform: scaleX(1); }
   .tile:active { transform: scale(.985); }
   .tile:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
-  .tile.on { border-color: var(--geos-primary); background: #fffafa; }
+  .tile.on { background: #fff7f7; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
   .tile .th { display: flex; align-items: center; gap: 6px; }
   .tile .ic { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: #fdeeee; color: var(--geos-primary); flex: none; }
   .tile h3 { margin: 0; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -31,7 +31,7 @@
   .tile .meta b.bad { color: var(--geos-danger); }
   /* insights: equal height panels, identical row rhythm */
   .row2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0; align-items: stretch; }
-  .panel { background: var(--surface); border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border); display: flex; flex-direction: column; min-width: 0; }
+  .panel { background: var(--surface); border-radius: 10px; padding: 12px 14px; border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column; min-width: 0; }
   .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #ececec; }
   .ph h4 { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ph .tot { font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -74,7 +74,7 @@
 <div class="fbar fl" id="fl"></div>
 <div class="wrapc"><div class="tiles" id="tiles"></div><div class="row2" id="row2"></div><div class="panel tablep" id="tbl"></div></div>
 <div class="proto-tag">Prototype 2 · Dashboard Tiles · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612051300"></script><script src="shared/geos-ui.js?v=202612051300"></script><script src="shared/geos-export.js?v=202612051300"></script><script src="shared/geos-fields.js?v=202612051300"></script>
+<script src="shared/geos-data.js?v=202612051400"></script><script src="shared/geos-ui.js?v=202612051400"></script><script src="shared/geos-export.js?v=202612051400"></script><script src="shared/geos-fields.js?v=202612051400"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX, F = GEOSF;
 let cat = "HF_PROJ", mode = "detail", sel = new Set(), rows = [];

@@ -181,3 +181,6 @@ th { color: var(--text) !important; font-weight: 700; }
 .lp-i.off .av { background: #3a4654; } .lp-i.off b { color: var(--geos-primary-600); }
 .lp-i.off { margin-top: 2px; border-top: 1px solid #f0f0f0; border-radius: 0 0 6px 6px; } .lp-i.off:first-child { border-top: 0; margin-top: 0; }
 .lp-i:not(.off) { padding-left: 22px; }
+/* no coloured borders on field components */
+.lfield.has { border-color: #cfd6de; background: #fff; }
+.ffield.open, .ffield:focus-visible, .fbar select:focus, .fbar input:focus { border-color: #9aa5b1; box-shadow: 0 0 0 3px rgba(29,39,51,.08); }

@@ -3,7 +3,7 @@
 <title>GEOS Interco — Compact Table</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612051300">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612051400">
 <style>
   html, body { height: 100%; } body { font-size: 12.5px; display: flex; flex-direction: column; }
   .hd { display: flex; align-items: center; gap: 12px; padding: 8px 12px; flex-wrap: wrap; }
@@ -17,7 +17,7 @@
   .chips button { border: 1px solid var(--border); background: #fff; border-radius: 4px; padding: 2px 8px; font-size: 12px; }
   .chips button.on { background: var(--geos-tint); color: var(--geos-primary); border-color: #f1a7aa; font-weight: 700; }
   .chips .sp { flex: 1; }
-  .tw { flex: 1; overflow: auto; overscroll-behavior: contain; min-height: 0; contain: strict; }
+  .tw { flex: 1; overflow: auto; overscroll-behavior: contain; min-height: 0; }
   table { width: 100%; border-collapse: collapse; }
   th { position: sticky; top: 0; background: #fff; text-align: left; padding: 5px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .3px; color: #555555; border-bottom: 1px solid var(--border); white-space: nowrap; z-index: 1; }
   th[data-s] { cursor: pointer; } th[data-s]:hover { color: var(--geos-primary); }
@@ -38,7 +38,7 @@
 <div class="tw"><table id="t"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
 <div class="foot" id="foot"></div>
 <div class="proto-tag" style="bottom:50px">Prototype 5 · Compact Table · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612051300"></script><script src="shared/geos-ui.js?v=202612051300"></script><script src="shared/geos-export.js?v=202612051300"></script><script src="shared/geos-fields.js?v=202612051300"></script>
+<script src="shared/geos-data.js?v=202612051400"></script><script src="shared/geos-ui.js?v=202612051400"></script><script src="shared/geos-export.js?v=202612051400"></script><script src="shared/geos-fields.js?v=202612051400"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX, F = GEOSF;
 const cats = new Set([...G.CATS.map(c=>c.key), "RECLASS"]);
