@@ -3,13 +3,13 @@
 <title>GEOS Interco Prototypes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612032141">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612041302">
 <style>
   .w { max-width: 1000px; margin: 0 auto; padding: 32px 16px; }
   h1 { color: var(--geos-primary); margin: 0; } p.s { color: var(--muted); }
   .g { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-top: 20px; }
   a.c { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; color: inherit; text-decoration: none; transition: .15s; }
-  a.c:hover { border-color: var(--geos-primary); box-shadow: 0 6px 18px rgba(18,80,122,.12); }
+  a.c:hover { border-color: var(--geos-primary); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
   a.c .n { font-size: 30px; font-weight: 900; color: var(--geos-accent); } a.c h3 { margin: 4px 0; } a.c p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
   a.c .best { font-size: 12px; }
   ul { color: var(--muted); font-size: 13px; }
@@ -24,4 +24,5 @@
   <a class="c" href="5-compact-table.html"><div class="n">5</div><h3>Compact Table</h3><p>Une grille dense, toutes catégories, tri, regroupement, barre d'action fixe.</p><div class="best">👍 Volume élevé, style Excel pour Nathalie</div></a>
 </div>
 <p class="s" style="margin-top:24px">À tester dans chaque prototype : cocher des lignes → Facturer → aperçu → Confirmer (les lignes passent à « Facturé ») ; changer la majoration ; Export Excel ; lignes rouges = anomalies non facturables.</p>
-</div></body></html>
+</div>
+<script src="shared/geos-data.js?v=202612041302"></script><script src="shared/geos-ui.js?v=202612041302"></script></body></html>

@@ -3,34 +3,34 @@
 <title>GEOS Interco — Dashboard Tiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612032141">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612041302">
 <style>
   body { font-size: 13px; }
-  header.top { background: linear-gradient(120deg, var(--geos-primary), #1a6f8f); color: #fff; padding: 10px 20px 46px; }
+  header.top { background: var(--surface); color: var(--text); padding: 10px 20px 12px; border-bottom: 1px solid var(--border); }
   .hrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  header.top h1 { margin: 0; font-size: 18px; } header.top p { margin: 0; color: #cde3f1; font-size: 12px; }
+  header.top h1 { margin: 0; font-size: 18px; } header.top p { margin: 0; color: var(--muted); font-size: 12px; }
   .hl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   header.top .subline { margin-top: 6px; }
   .fl { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-  .fl input, .fl select { border: 0; border-radius: 6px; padding: 5px 8px; font-size: 12.5px; background: rgba(255,255,255,.95); color: var(--text); }
+  .fl input, .fl select { border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; background: #fff; color: var(--text); }
   .fl .ro { background: rgba(255,255,255,.16); color: #fff; }
-  .wrapc { padding: 0 20px 20px; margin-top: -34px; }
+  .wrapc { padding: 12px 20px 20px; }
   /* tiles: compact */
   .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-  .tile { background: var(--surface); border-radius: 10px; padding: 10px 12px; box-shadow: 0 3px 10px rgba(18,80,122,.10); border: 2px solid transparent; text-align: left; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; min-width: 0; }
-  .tile:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(18,80,122,.15); }
-  .tile.on { border-color: var(--geos-accent); }
+  .tile { background: var(--surface); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border: 2px solid transparent; text-align: left; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; min-width: 0; }
+  .tile:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+  .tile.on { border-color: var(--geos-primary); background: #fffafa; }
   .tile .th { display: flex; align-items: center; gap: 6px; }
-  .tile .ic { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: #eaf2f8; color: var(--geos-primary); flex: none; }
+  .tile .ic { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: #fdeeee; color: var(--geos-primary); flex: none; }
   .tile h3 { margin: 0; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tile .en { color: var(--muted); font-size: 10.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tile .amt { font-size: 17px; font-weight: 900; margin: 6px 0 2px; color: var(--geos-primary); font-variant-numeric: tabular-nums; }
+  .tile .amt { font-size: 17px; font-weight: 900; margin: 6px 0 2px; color: var(--text); font-variant-numeric: tabular-nums; }
   .tile .meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
   .tile .meta b.bad { color: var(--geos-danger); }
   /* insights: equal height panels, identical row rhythm */
   .row2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0; align-items: stretch; }
   .panel { background: var(--surface); border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border); display: flex; flex-direction: column; min-width: 0; }
-  .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #eef1f4; }
+  .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #ececec; }
   .ph h4 { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ph .tot { font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .irow { display: grid; align-items: center; gap: 10px; height: 26px; font-size: 12.5px; }
@@ -39,7 +39,7 @@
   .irow.fix { grid-template-columns: 16px minmax(0, 1fr); }
   .irow .lab { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .irow .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .trk { height: 8px; background: #eef2f6; border-radius: 4px; overflow: hidden; } .fill { height: 100%; border-radius: 4px; transition: width .35s ease; }
+  .trk { height: 8px; background: #f0f0f0; border-radius: 4px; overflow: hidden; } .fill { height: 100%; border-radius: 4px; transition: width .35s ease; }
   .chipco { font-size: 10px; font-weight: 900; text-align: center; border-radius: 4px; padding: 1px 0; }
   .chipco.QC-LV { background: #e3eef7; color: var(--geos-qc); } .chipco.SAG { background: #efe8fb; color: var(--geos-sag); }
   .irow.fix .ok { color: var(--geos-accent); font-weight: 900; } .irow.fix span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -54,21 +54,21 @@
   .count { font-size: 12px; color: var(--muted); } .count b { color: var(--text); font-variant-numeric: tabular-nums; }
   .tablep .btn { padding: 5px 10px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
   .tbl { overflow: auto; max-height: 52vh; } table { width: 100%; border-collapse: collapse; }
-  th { position: sticky; top: 0; background: #f7f9fb; font-size: 11px; color: var(--muted); text-align: left; padding: 6px 10px; white-space: nowrap; z-index: 1; }
-  td { padding: 5px 10px; border-top: 1px solid #eef1f4; white-space: nowrap; }
-  tr.anom td { background: #fff6f5; } tbody tr:hover td { background: #f3f8fc; }
-  .tfoot { display: flex; justify-content: space-between; padding: 6px 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); background: #fbfcfd; }
+  th { position: sticky; top: 0; background: #ffffff; font-size: 11px; color: var(--muted); text-align: left; padding: 6px 10px; white-space: nowrap; z-index: 1; }
+  td { padding: 5px 10px; border-top: 1px solid #ececec; white-space: nowrap; }
+  tr.anom td { background: #fff6f5; } tbody tr:hover td { background: #f6f6f6; }
+  .tfoot { display: flex; justify-content: space-between; padding: 6px 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); background: #fafafa; }
   @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .row2 { grid-template-columns: 1fr; } }
   @media (max-width: 620px) { .tiles { grid-template-columns: 1fr 1fr; } .wrapc, header.top { padding-left: 16px; padding-right: 16px; } }
 </style>
 </head><body>
-<header class="top on-dark">
+<header class="top">
   <div class="hrow"><div class="hl"><a class="back" href="index.html">← Retour aux prototypes</a><h1>GÉOS · Tableau de bord Interco</h1></div></div>
   <div class="subline"><p id="coline"></p><span id="mkv"></span></div>
   <div class="fl" id="fl"></div></header>
 <div class="wrapc"><div class="tiles" id="tiles"></div><div class="row2" id="row2"></div><div class="panel tablep" id="tbl"></div></div>
 <div class="proto-tag">Prototype 2 · Dashboard Tiles · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612032141"></script><script src="shared/geos-ui.js?v=202612032141"></script><script src="shared/geos-export.js?v=202612032141"></script>
+<script src="shared/geos-data.js?v=202612041302"></script><script src="shared/geos-ui.js?v=202612041302"></script><script src="shared/geos-export.js?v=202612041302"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX;
 let cat = "HF_PROJ", mode = "detail", sel = new Set(), rows = [];

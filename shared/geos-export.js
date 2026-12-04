@@ -62,7 +62,7 @@
       doc.setFontSize(8); doc.setTextColor(110); doc.text(`${rows.length} enregistrements · exporté le ${stamp}`, 40, 50);
       doc.autoTable({
         startY: 60, head: [cols.map((c) => c.label)], body: rows.map((r) => cols.map((c) => String(plain(c, r)))),
-        styles: { fontSize: 7.5, cellPadding: 3 }, headStyles: { fillColor: [18, 80, 122] }, alternateRowStyles: { fillColor: [246, 249, 252] },
+        styles: { fontSize: 7.5, cellPadding: 3 }, headStyles: { fillColor: [215, 25, 32] }, alternateRowStyles: { fillColor: [246, 249, 252] },
         margin: { left: 40, right: 40 },
       });
       return doc.save(fn + ".pdf");

@@ -3,18 +3,18 @@
 <title>GEOS Interco — Clean Sidebar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612032141">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612041302">
 <style>
   body { font-size: 13px; }
-  .app { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 100vh; }
-  aside { background: var(--geos-primary); color: #dfe9f2; padding: 14px 0; display: flex; flex-direction: column; }
-  .brand { padding: 0 16px 12px; font-weight: 900; font-size: 15px; color: #fff; letter-spacing: .4px; }
-  .brand small { display: block; font-weight: 400; font-size: 11px; color: #9fc0da; letter-spacing: 0; }
-  .nav-h { padding: 10px 16px 4px; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #8fb0cb; }
+  .app { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: calc(100vh - 92px); }
+  aside { background: var(--surface); color: var(--text); padding: 14px 0; display: flex; flex-direction: column; border-right: 1px solid var(--border); }
+  .brand { padding: 0 16px 12px; font-weight: 900; font-size: 15px; color: var(--text); letter-spacing: .2px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+  .brand small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); letter-spacing: 0; }
+  .nav-h { padding: 10px 16px 4px; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
   .nav button { transition: background-color .15s ease, border-color .15s ease; display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; background: none; border: 0; color: inherit; padding: 7px 16px; text-align: left; border-left: 3px solid transparent; font-size: 12.5px; }
-  .nav button:hover { background: rgba(255,255,255,.06); }
-  .nav button.on { background: rgba(255,255,255,.12); border-left-color: var(--geos-accent); color: #fff; font-weight: 700; }
-  .nav .cnt { background: rgba(255,255,255,.15); border-radius: 999px; font-size: 10.5px; padding: 0 6px; }
+  .nav button:hover { background: #f6f6f6; }
+  .nav button.on { background: var(--geos-tint); border-left-color: var(--geos-primary); color: var(--geos-primary); font-weight: 700; }
+  .nav .cnt { background: #f0f0f0; color: var(--muted); border-radius: 999px; font-size: 10.5px; padding: 0 6px; }
   .nav .cnt.bad { background: var(--geos-danger); color: #fff; }
   main { padding: 14px 20px; min-width: 0; }
   .topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -33,10 +33,10 @@
   .bar .r { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .bar .btn { padding: 5px 10px; font-size: 12px; }
   .wrap { overflow: auto; max-height: 58vh; overscroll-behavior: contain; }
   table.grid { width: 100%; border-collapse: collapse; }
-  .grid th { position: sticky; top: 0; z-index: 1; background: #f7f9fb; text-align: left; font-size: 11px; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  .grid td { padding: 5px 10px; border-bottom: 1px solid #eef1f4; white-space: nowrap; }
+  .grid th { position: sticky; top: 0; z-index: 1; background: #ffffff; text-align: left; font-size: 11px; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .grid td { padding: 5px 10px; border-bottom: 1px solid #ececec; white-space: nowrap; }
   .grid tr.anom td { background: #fff6f5; }
-  .grid tr:hover td { background: #f3f8fc; }
+  .grid tr:hover td { background: #f6f6f6; }
   .settings { display: grid; gap: 12px; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
   .settings label { display: grid; gap: 4px; font-weight: 700; } .settings input { border: 1px solid var(--border); border-radius: 6px; padding: 7px; font-weight: 400; }
   @media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { flex-direction: row; overflow-x: auto; padding: 8px; } .nav-h, .brand small { display: none; } .nav { display: flex; } .nav button { white-space: nowrap; border-left: 0; } .kpis { grid-template-columns: 1fr 1fr; } main { padding: 12px 16px; } }
@@ -51,7 +51,7 @@
   <main><div class="topbar"><a class="back" href="index.html">← Retour aux prototypes</a></div><div id="main"></div></main>
 </div>
 <div class="proto-tag">Prototype 1 · Clean Sidebar · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612032141"></script><script src="shared/geos-ui.js?v=202612032141"></script><script src="shared/geos-export.js?v=202612032141"></script>
+<script src="shared/geos-data.js?v=202612041302"></script><script src="shared/geos-ui.js?v=202612041302"></script><script src="shared/geos-export.js?v=202612041302"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX;
 let view = "HF_PROJ", sel = new Set(), rows = [];
@@ -155,7 +155,7 @@ main.addEventListener("click", (e) => {
 
 function renderSettings() {
   main.innerHTML = `<div class="fade-in"><div class="head"><div><h1>Paramètres</h1><div class="subline"><p>Parametres · Interco_Bureau · Interco_Compte_Secteur</p></div></div></div><br>
-  <div class="settings"><label>Majoration honoraires (lecture seule)<input id="mk" value="× ${G.settings.markup.toFixed(2)}" readonly disabled style="background:#f4f6f9;color:var(--muted)"><small style="font-weight:400;color:var(--muted)">🔒 Définie dans Creator › Paramètres (Pourcentage_PSI). Salaire horaire × Heures × majoration. Non modifiable depuis le widget.</small></label>
+  <div class="settings"><label>Majoration honoraires (lecture seule)<input id="mk" value="× ${G.settings.markup.toFixed(2)}" readonly disabled style="background:#f0f0f0;color:var(--muted)"><small style="font-weight:400;color:var(--muted)">🔒 Définie dans Creator › Paramètres (Pourcentage_PSI). Salaire horaire × Heures × majoration. Non modifiable depuis le widget.</small></label>
   <label>Date de départ interco<input type="date" id="sd" value="${G.settings.startDate}"></label>
   <label>Nom balise Bureau<input id="ot" value="${G.settings.officeTag}"></label><label>Nom balise Secteur<input id="st" value="${G.settings.sectorTag}"></label>
   <div><b>Bureaux → compagnie</b><br>${Object.entries(G.OFFICES).map(([o,v])=>`${v.prefix} · ${o} → <span class="co-${v.company}">${v.company}</span>`).join("<br>")}</div>

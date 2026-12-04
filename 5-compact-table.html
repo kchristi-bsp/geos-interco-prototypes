@@ -3,41 +3,40 @@
 <title>GEOS Interco — Compact Table</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612032141">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612041302">
 <style>
   html, body { height: 100%; } body { font-size: 12.5px; display: flex; flex-direction: column; }
-  .hd { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #1d2733; color: #fff; flex-wrap: wrap; }
-  .hd h1 { margin: 0; font-size: 14px; letter-spacing: .4px; white-space: nowrap; }
-  .hd .subline p { margin: 0; color: #b9c6d3; font-size: 12px; }
-  .top { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #263240; flex-wrap: wrap; }
-  .top input, .top select { border: 1px solid #3a4756; background: #2f3c4b; color: #fff; border-radius: 4px; padding: 4px 6px; font-size: 12px; }
-  .top input::placeholder { color: #9aa8b6; }
+  .hd { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--surface); color: var(--text); flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+  .hd h1 { margin: 0; font-size: 15px; letter-spacing: .3px; white-space: nowrap; color: var(--text); }
+  .hd .subline p { margin: 0; color: var(--muted); font-size: 12px; }
+  .top { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #fafafa; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .top input, .top select { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 4px; padding: 4px 6px; font-size: 12px; }
   .chips { display: flex; gap: 4px; padding: 6px 12px; background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; align-items: center; }
   .chips button { border: 1px solid var(--border); background: #fff; border-radius: 4px; padding: 2px 8px; font-size: 12px; }
-  .chips button.on { background: var(--geos-primary); color: #fff; border-color: var(--geos-primary); }
+  .chips button.on { background: var(--geos-tint); color: var(--geos-primary); border-color: #f1a7aa; font-weight: 700; }
   .chips .sp { flex: 1; }
   .tw { flex: 1; overflow: auto; overscroll-behavior: contain; min-height: 0; }
   table { width: 100%; border-collapse: collapse; }
-  th { position: sticky; top: 0; background: #eef2f6; text-align: left; padding: 5px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .3px; color: #4b5866; border-bottom: 1px solid var(--border); white-space: nowrap; z-index: 1; }
+  th { position: sticky; top: 0; background: #fff; text-align: left; padding: 5px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .3px; color: #555555; border-bottom: 1px solid var(--border); white-space: nowrap; z-index: 1; }
   th[data-s] { cursor: pointer; } th[data-s]:hover { color: var(--geos-primary); }
   th.sorted::after { content: " ▾"; } th.sorted.asc::after { content: " ▴"; }
-  th.colpick { background: #eef2f6; }
-  td { padding: 3px 8px; border-bottom: 1px solid #eef1f4; white-space: nowrap; }
-  tbody tr:hover td { background: #f3f8fc; } tr.anom td { background: #fff6f5; } tr.done td { color: #8a96a3; }
-  tr.grp td { background: #e8eef4; font-weight: 900; color: var(--geos-primary); }
+  th.colpick { background: #fff; }
+  td { padding: 3px 8px; border-bottom: 1px solid #ececec; white-space: nowrap; }
+  tbody tr:hover td { background: #f6f6f6; } tr.anom td { background: #fff6f5; } tr.done td { color: #8a96a3; }
+  tr.grp td { background: #f3f3f3; font-weight: 900; color: var(--geos-primary); }
   .pill { font-size: 10.5px; padding: 0 6px; }
   .foot { display: flex; gap: 10px; align-items: center; padding: 7px 12px; background: var(--surface); border-top: 1px solid var(--border); flex-wrap: wrap; }
   .foot .sp { flex: 1; }
   .btn { padding: 4px 10px; font-size: 12px; }
 </style>
 </head><body>
-<div class="hd on-dark"><a class="back" href="index.html">← Retour aux prototypes</a><h1>GÉOS ▸ INTERCO</h1><div class="subline" id="subline"></div></div>
+<div class="hd"><a class="back" href="index.html">← Retour aux prototypes</a><h1>GÉOS ▸ INTERCO</h1><div class="subline" id="subline"></div></div>
 <div class="top" id="top"></div>
 <div class="chips" id="chips"></div>
 <div class="tw"><table id="t"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
 <div class="foot" id="foot"></div>
 <div class="proto-tag" style="bottom:50px">Prototype 5 · Compact Table · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612032141"></script><script src="shared/geos-ui.js?v=202612032141"></script><script src="shared/geos-export.js?v=202612032141"></script>
+<script src="shared/geos-data.js?v=202612041302"></script><script src="shared/geos-ui.js?v=202612041302"></script><script src="shared/geos-export.js?v=202612041302"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX;
 const cats = new Set([...G.CATS.map(c=>c.key), "RECLASS"]);

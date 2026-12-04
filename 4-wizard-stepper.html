@@ -3,7 +3,7 @@
 <title>GEOS Interco — Wizard Stepper</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612032141">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612041302">
 <style>
   body { font-size: 13px; }
   .shell { max-width: 1120px; margin: 0 auto; padding: 14px 16px 50px; }
@@ -13,22 +13,22 @@
   .steps { display: flex; margin-bottom: 12px; }
   .step { flex: 1; display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); min-width: 0; }
   .step:first-child { border-radius: 8px 0 0 8px; } .step:last-child { border-radius: 0 8px 8px 0; }
-  .step .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #eef2f6; font-weight: 900; flex: none; font-size: 11px; }
-  .step.on { border-color: var(--geos-primary); background: #eef5fb; } .step.on .n { background: var(--geos-primary); color: #fff; }
+  .step .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #f0f0f0; font-weight: 900; flex: none; font-size: 11px; }
+  .step.on { border-color: var(--geos-primary); background: #fdeeee; } .step.on .n { background: var(--geos-primary); color: #fff; }
   .step.done .n { background: var(--geos-accent); color: #fff; }
   .step b { display: block; font-size: 12.5px; } .step small { color: var(--muted); font-size: 10.5px; }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
   .card h3 { margin: 0 0 10px; font-size: 14px; }
   .cats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
   .catb { border: 2px solid var(--border); border-radius: 8px; padding: 8px 10px; background: #fff; text-align: left; transition: border-color .15s ease, background-color .15s ease; min-width: 0; }
-  .catb.on { border-color: var(--geos-primary); background: #f2f8fd; } .catb b { display: block; font-size: 12.5px; } .catb small { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .catb.on { border-color: var(--geos-primary); background: #fdeeee; } .catb b { display: block; font-size: 12.5px; } .catb small { color: var(--muted); font-variant-numeric: tabular-nums; }
   .grid2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
   .grid2 label { display: grid; gap: 3px; font-size: 11px; color: var(--muted); } .grid2 input, .grid2 select { border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; background: #fff; font-size: 12.5px; }
   .nav { display: flex; justify-content: space-between; margin-top: 12px; gap: 8px; flex-wrap: wrap; } .nav .btn { padding: 6px 12px; font-size: 12.5px; }
-  .lbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0; background: #fbfcfd; }
+  .lbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0; background: #fafafa; }
   .lbar .btn { padding: 4px 9px; font-size: 12px; }
-  table { width: 100%; border-collapse: collapse; } th { background: #f7f9fb; font-size: 11px; color: var(--muted); text-align: left; padding: 6px 10px; position: sticky; top: 0; white-space: nowrap; z-index: 1; } td { padding: 5px 10px; border-top: 1px solid #eef1f4; white-space: nowrap; }
-  tbody tr:hover td { background: #f3f8fc; } tr.anom td { background: #fff6f5; }
+  table { width: 100%; border-collapse: collapse; } th { background: #ffffff; font-size: 11px; color: var(--muted); text-align: left; padding: 6px 10px; position: sticky; top: 0; white-space: nowrap; z-index: 1; } td { padding: 5px 10px; border-top: 1px solid #ececec; white-space: nowrap; }
+  tbody tr:hover td { background: #f6f6f6; } tr.anom td { background: #fff6f5; }
   .scroll { max-height: 52vh; overflow: auto; border: 1px solid var(--border); border-radius: 0 0 8px 8px; }
   .done-box { text-align: center; padding: 20px; } .done-box .big { font-size: 36px; } .done-box h2 { margin: 6px 0; font-size: 18px; }
   @media (max-width: 800px) { .cats, .grid2 { grid-template-columns: 1fr 1fr; } .step small { display: none; } }
@@ -41,7 +41,7 @@
   <div class="steps" id="steps"></div><div class="card" id="card"></div>
 </div>
 <div class="proto-tag">Prototype 4 · Wizard Stepper · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612032141"></script><script src="shared/geos-ui.js?v=202612032141"></script><script src="shared/geos-export.js?v=202612032141"></script>
+<script src="shared/geos-data.js?v=202612041302"></script><script src="shared/geos-ui.js?v=202612041302"></script><script src="shared/geos-export.js?v=202612041302"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX;
 let step = 1, cats = new Set(["HF_PROJ"]), sel = new Set(), result = null, withReclass = false, list = [];

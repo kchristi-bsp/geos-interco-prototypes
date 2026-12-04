@@ -57,5 +57,18 @@
   // batch several triggers in the same tick into one DOM update (no frame wait)
   const frame = (fn) => { let q = false; return () => { if (q) return; q = true; queueMicrotask(() => { q = false; fn(); }); }; };
 
+  /* GÉOS Creator chrome: grey app header + red menu bar, injected at the top of every page */
+  function shell() {
+    if (document.querySelector(".gshell")) return;
+    const items = ["Entrées de temps", "Soumissions", "Gestion de projet", "À approuver / affecter", "Suivi des opérations", "Facturation interco", "Administration", "RH", "Paramètres"];
+    const el = document.createElement("div");
+    el.className = "gshell";
+    el.innerHTML = `<div class="gs-top"><span class="gs-logo" aria-label="Groupe GÉOS"><small>GROUPE</small><span>G<i>É</i>OS</span></span><span class="gs-app">Gestion - Entreprise et projets</span>
+      <span class="gs-user"><span>Nathalie · Comptabilité</span><span class="gs-av">GÉOS</span></span></div>
+      <nav class="gs-nav" aria-label="Menu de l'application">${items.map((t) => `<span class="${t === "Facturation interco" ? "on" : ""}">${t}</span>`).join("")}</nav>`;
+    document.body.prepend(el);
+  }
+  shell();
+
   window.GEOSUI = { esc, toast, openPreview, statusPill, dirHtml, anomalyText, debounce, frame };
 })();
