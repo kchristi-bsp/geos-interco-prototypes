@@ -3,19 +3,21 @@
 <title>GEOS Interco — Compact Table</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612041329">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612051200">
 <style>
   html, body { height: 100%; } body { font-size: 12.5px; display: flex; flex-direction: column; }
-  .hd { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--surface); color: var(--text); flex-wrap: wrap; border-bottom: 1px solid var(--border); }
-  .hd h1 { margin: 0; font-size: 15px; letter-spacing: .3px; white-space: nowrap; color: var(--text); }
-  .hd .subline p { margin: 0; color: var(--muted); font-size: 12px; }
-  .top { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #fafafa; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-  .top input, .top select { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 4px; padding: 4px 6px; font-size: 12px; }
+  .hd { display: flex; align-items: center; gap: 12px; padding: 8px 12px; flex-wrap: wrap; }
+  .hd h1 { margin: 0; font-size: 15px; letter-spacing: .3px; white-space: nowrap; }
+  .hd .subline p { margin: 0; font-size: 12px; }
+  .top { padding: 6px 12px; }
+  .top input[data-f="q"] { flex: 1; min-width: 140px; }
+  .xbtn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--geos-primary); color: var(--geos-primary); background: #fff; border-radius: 6px; font-weight: 700; font-size: 12.5px; }
+  .xbtn:hover { background: var(--geos-tint); }
   .chips { display: flex; gap: 4px; padding: 6px 12px; background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; align-items: center; }
   .chips button { border: 1px solid var(--border); background: #fff; border-radius: 4px; padding: 2px 8px; font-size: 12px; }
   .chips button.on { background: var(--geos-tint); color: var(--geos-primary); border-color: #f1a7aa; font-weight: 700; }
   .chips .sp { flex: 1; }
-  .tw { flex: 1; overflow: auto; overscroll-behavior: contain; min-height: 0; }
+  .tw { flex: 1; overflow: auto; overscroll-behavior: contain; min-height: 0; contain: strict; }
   table { width: 100%; border-collapse: collapse; }
   th { position: sticky; top: 0; background: #fff; text-align: left; padding: 5px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .3px; color: #555555; border-bottom: 1px solid var(--border); white-space: nowrap; z-index: 1; }
   th[data-s] { cursor: pointer; } th[data-s]:hover { color: var(--geos-primary); }
@@ -30,30 +32,37 @@
   .btn { padding: 4px 10px; font-size: 12px; }
 </style>
 </head><body>
-<div class="hd"><a class="back" href="index.html">← Retour aux prototypes</a><h1>GÉOS ▸ INTERCO</h1><div class="subline" id="subline"></div></div>
-<div class="top" id="top"></div>
+<div class="hd whead"><a class="back" href="index.html">← Retour aux prototypes</a><h1>GÉOS ▸ INTERCO</h1><div class="subline" id="subline"></div></div>
+<div class="top fbar" id="top"></div>
 <div class="chips" id="chips"></div>
 <div class="tw"><table id="t"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
 <div class="foot" id="foot"></div>
 <div class="proto-tag" style="bottom:50px">Prototype 5 · Compact Table · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612041329"></script><script src="shared/geos-ui.js?v=202612041329"></script><script src="shared/geos-export.js?v=202612041329"></script>
+<script src="shared/geos-data.js?v=202612051200"></script><script src="shared/geos-ui.js?v=202612051200"></script><script src="shared/geos-export.js?v=202612051200"></script><script src="shared/geos-fields.js?v=202612051200"></script>
 <script>
-const G = GEOS, U = GEOSUI, X = GEOSX;
+const G = GEOS, U = GEOSUI, X = GEOSX, F = GEOSF;
 const cats = new Set([...G.CATS.map(c=>c.key), "RECLASS"]);
 let sel = new Set(), sortK = "date", sortD = -1, groupBy = "none", rows = [];
-const f = { from: "2026-09-01", to: "2026-11-30", company: "ALL", office: "ALL", status: "ALL", direction: "ALL", q: "" };
+const f = { from: "2026-09-01", to: "2026-11-30", company: "ALL", office: "ALL", empOffice: "ALL", employee: "", status: "ALL", direction: "ALL", q: "" };
 const $ = (s) => document.querySelector(s);
 const vis = () => X.visibleFor("p5", "MIXED");
 const ALLCOLS = X.columnsFor("MIXED");
 
 /* ---------- header, filters, chips: built once ---------- */
 $("#subline").innerHTML = `<p>${X.COMPANIES_LINE}</p>${X.markupBadge()}`;
-$("#top").innerHTML = `<input type="date" data-f="from" value="${f.from}" aria-label="Du"><input type="date" data-f="to" value="${f.to}" aria-label="Au">
+const OFF = Object.keys(G.OFFICES);
+$("#top").innerHTML = `<button id="dr"></button>
   <select data-f="company" aria-label="Compagnie"><option value="ALL">Cie : toutes</option><option value="QC-LV">QC-LV</option><option value="SAG">SAG</option></select>
-  <select data-f="office" aria-label="Bureau"><option value="ALL">Bureau : tous</option>${Object.keys(G.OFFICES).map(o=>`<option>${o}</option>`).join("")}</select>
+  <select data-f="office" aria-label="Bureau projet"><option value="ALL">Bureau projet : tous</option>${OFF.map(o=>`<option value="${o}">${o}</option>`).join("")}</select>
+  <select data-f="empOffice" aria-label="Bureau des employés"><option value="ALL">Bureau employé : tous</option>${OFF.map(o=>`<option value="${o}">${o}</option>`).join("")}</select>
+  <button id="emp"></button>
   <select data-f="direction" aria-label="Direction"><option value="ALL">Direction : les deux</option>${G.DIRECTIONS.map(d=>`<option>${d}</option>`).join("")}</select>
   <select data-f="status" aria-label="Statut">${["ALL","À facturer","Anomalie","Facturé"].map(s=>`<option value="${s}">${s==="ALL"?"Statut : tous":s}</option>`).join("")}</select>
-  <input data-f="q" placeholder="Recherche…" style="flex:1;min-width:120px" autocomplete="off" aria-label="Recherche">`;
+  <input data-f="q" type="search" placeholder="Recherche…" autocomplete="off" aria-label="Recherche">
+  <button type="button" class="xbtn" id="xls" title="Exporter la liste (Excel, CSV, TSV, PDF, JSON)">${X.DL} Exporter</button>`;
+F.dateRange($("#dr"), { from: f.from, to: f.to, onChange: (a, b) => { f.from = a; f.to = b; refresh(); } });
+F.lookup($("#emp"), { placeholder: "Employé", title: "Employés", items: F.employeeItems(), value: f.employee, onChange: (v) => { f.employee = v; refresh(); } });
+$("#top").addEventListener("click", (e) => { const b = e.target.closest("#xls"); if (b) X.openExport({ anchor: b, columns: ALLCOLS, visible: vis(), rows, selectedIds: sel, name: "interco-compact", title: "GÉOS Interco — Toutes catégories" }); });
 $("#chips").innerHTML = [...G.CATS.map(c=>[c.key,c.label]), ["RECLASS","Reclassement"]].map(([k,l]) => `<button class="on" data-c="${k}">${l}</button>`).join("") +
   `<span class="sp"></span>Grouper : ${[["none","Aucun"],["cat","Catégorie"],["direction","Direction"],["tag","Bureau + Secteur"]].map(([k,l])=>`<button class="${groupBy===k?"on":""}" data-g="${k}">${l}</button>`).join("")}`;
 
@@ -107,14 +116,13 @@ function renderRows() {
 
 /* ---------- footer: count + actions ---------- */
 $("#foot").addEventListener("click", (e) => {
-  if (e.target.closest("#xls")) X.openExport({ anchor: e.target.closest("button"), columns: ALLCOLS, visible: vis(), rows, selectedIds: sel, name: "interco-compact", title: "GÉOS Interco — Toutes catégories" });
   if (e.target.closest("#bill")) U.openPreview(rows.filter(r => sel.has(r.id)), () => { sel.clear(); refresh(); });
 });
 function renderFoot() {
   const billable = rows.filter(r => r.status === "À facturer");
   const amt = rows.reduce((a, r) => a + (sel.has(r.id) ? r.amount : 0), 0);
   $("#foot").innerHTML = `<span class="count">${X.countText(rows.length)}</span><span class="sp"></span>
-    <button class="btn tbtn" id="xls">${X.DL} Exporter</button><button class="btn primary" id="bill" ${sel.size?"":"disabled"}>${sel.size ? "Facturer / Écriture · " + G.money(amt) : "Facturer / Écriture"}</button>`;
+<button class="btn primary" id="bill" ${sel.size?"":"disabled"}>${sel.size ? "Facturer / Écriture · " + G.money(amt) : "Facturer / Écriture"}</button>`;
   const a = $("#all"); if (a) { a.checked = billable.length > 0 && sel.size === billable.length; a.indeterminate = sel.size > 0 && sel.size < billable.length; }
 }
 renderRows();

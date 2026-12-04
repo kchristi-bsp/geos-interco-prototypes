@@ -137,7 +137,7 @@
       ...(mixed ? [{ key: "cat", label: "Catégorie", def: true, get: (r) => G.catLabel(r.cat), html: (r) => `<span class="cat ${r.cat}">${esc(G.catLabel(r.cat))}</span>` }] : []),
       { key: "date", label: "Date", def: true, get: (r) => r.date },
       { key: "employee", label: sup ? "Fournisseur" : mixed ? "Employé / fourn." : "Employé", def: true, get: (r) => r.supplier || r.employee },
-      { key: "empOffice", label: sup ? "Bureau vendeur" : "Bureau employé", def: cat === "RECLASS" || mixed, get: (r) => r.empOffice },
+      { key: "empOffice", label: sup ? "Bureau vendeur" : "Bureau employé", def: true, get: (r) => r.empOffice },
       { key: "project", label: "Projet", def: true, get: (r) => r.project },
       { key: "projectName", label: "Nom du projet", def: false, get: (r) => r.projectName },
       { key: "office", label: "Bureau projet", def: true, get: (r) => r.office },
@@ -159,7 +159,7 @@
   const visStore = {};
   /** Visible-column set per page + list, remembered in this browser. */
   function visibleFor(scope, cat) {
-    const k = `geos.cols.${scope}.${cat}`;
+    const k = `geos.cols2.${scope}.${cat}`;
     if (!visStore[k]) {
       let saved = null; try { saved = JSON.parse(localStorage.getItem(k)); } catch (e) {}
       const keys = new Set(columnsFor(cat).map((c) => c.key));

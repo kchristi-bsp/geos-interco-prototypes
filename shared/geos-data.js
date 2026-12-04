@@ -204,6 +204,8 @@
       (!f.from || r.date >= f.from) && (!f.to || r.date <= f.to) &&
       (!f.company || f.company === "ALL" || r.seller === f.company || r.buyer === f.company) &&
       (!f.office || f.office === "ALL" || r.office === f.office) &&
+      (!f.empOffice || f.empOffice === "ALL" || r.empOffice === f.empOffice) &&
+      (!f.employee || r.employee === f.employee) &&
       (!f.status || f.status === "ALL" || r.status === f.status) &&
       (!f.direction || f.direction === "ALL" || r.direction === f.direction) &&
       (!f.q || (r.project + " " + r.employee + " " + (r.projectName || "") + " " + (r.supplier || "")).toLowerCase().includes(f.q.toLowerCase()))
@@ -315,6 +317,7 @@
 
   window.GEOS = {
     COMPANIES, OFFICES, SECTORS, CATS, ANOMALIES, settings,
+    EMPLOYEES: EMP.map((e) => ({ ...e })),
     enrich, applyFilters, loadXlsx, buildDocs, buildReclass, invoice, postReclass, totals, exportXlsx, money, catLabel, round2,
     DIRECTIONS: ["SAG→QC-LV", "QC-LV→SAG"],
   };

@@ -3,21 +3,23 @@
 <title>GEOS Interco — Dashboard Tiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612041329">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612051200">
 <style>
   body { font-size: 13px; }
-  header.top { background: var(--surface); color: var(--text); padding: 10px 20px 12px; border-bottom: 1px solid var(--border); }
+  header.top { padding: 10px 20px 12px; }
   .hrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  header.top h1 { margin: 0; font-size: 18px; } header.top p { margin: 0; color: var(--muted); font-size: 12px; }
+  header.top h1 { margin: 0; font-size: 18px; letter-spacing: .2px; } header.top p { margin: 0; font-size: 12px; }
   .hl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   header.top .subline { margin-top: 6px; }
-  .fl { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-  .fl input, .fl select { border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; background: #fff; color: var(--text); }
-  .fl .ro { background: rgba(255,255,255,.16); color: #fff; }
+  .fl { padding: 8px 20px; position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 var(--border); }
+  .fl input[data-f="q"] { flex: 1; min-width: 150px; max-width: 260px; }
   .wrapc { padding: 12px 20px 20px; }
   /* tiles: compact */
   .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-  .tile { background: var(--surface); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border: 2px solid transparent; text-align: left; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; min-width: 0; }
+  .tile { background: var(--surface); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border: 2px solid transparent; text-align: left; transition: transform .18s cubic-bezier(.2,.8,.3,1), box-shadow .18s ease, border-color .12s linear, background-color .12s linear; min-width: 0; will-change: transform; position: relative; overflow: hidden; }
+  .tile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--geos-primary); transform: scaleX(0); transform-origin: left; transition: transform .22s cubic-bezier(.2,.8,.3,1); }
+  .tile.on::after { transform: scaleX(1); }
+  .tile:active { transform: scale(.985); }
   .tile:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
   .tile.on { border-color: var(--geos-primary); background: #fffafa; }
   .tile .th { display: flex; align-items: center; gap: 6px; }
@@ -39,7 +41,7 @@
   .irow.fix { grid-template-columns: 16px minmax(0, 1fr); }
   .irow .lab { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .irow .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .trk { height: 8px; background: #f0f0f0; border-radius: 4px; overflow: hidden; } .fill { height: 100%; border-radius: 4px; transition: width .35s ease; }
+  .trk { height: 8px; background: #f0f0f0; border-radius: 4px; overflow: hidden; } .fill { height: 100%; width: 100%; border-radius: 4px; transform-origin: left; transform: scaleX(0); transition: transform .32s cubic-bezier(.2,.8,.3,1); will-change: transform; }
   .chipco { font-size: 10px; font-weight: 900; text-align: center; border-radius: 4px; padding: 1px 0; }
   .chipco.QC-LV { background: #e3eef7; color: var(--geos-qc); } .chipco.SAG { background: #efe8fb; color: var(--geos-sag); }
   .irow.fix .ok { color: var(--geos-accent); font-weight: 900; } .irow.fix span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -50,10 +52,13 @@
   .tablep { padding: 0; overflow: hidden; }
   .tablep .bar { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--border); align-items: center; gap: 8px; flex-wrap: wrap; }
   .bl, .br { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .seg button { border: 1px solid var(--border); background: #fff; padding: 4px 10px; font-size: 12px; } .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; } .seg button.on { background: var(--geos-primary); color: #fff; border-color: var(--geos-primary); }
+  .seg { position: relative; display: inline-flex; background: #f0f0f0; border-radius: 7px; padding: 2px; }
+  .seg button { position: relative; z-index: 1; border: 0; background: none; padding: 4px 12px; font-size: 12px; border-radius: 5px; color: var(--text); transition: color .18s ease; }
+  .seg button.on { color: #fff; font-weight: 700; }
+  .seg .segi { position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 5px; background: var(--geos-primary); box-shadow: 0 1px 3px rgba(120,10,14,.3); transition: transform .22s cubic-bezier(.2,.8,.3,1), width .22s cubic-bezier(.2,.8,.3,1); will-change: transform; }
   .count { font-size: 12px; color: var(--muted); } .count b { color: var(--text); font-variant-numeric: tabular-nums; }
   .tablep .btn { padding: 5px 10px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
-  .tbl { overflow: auto; max-height: 52vh; } table { width: 100%; border-collapse: collapse; }
+  .tbl { overflow: auto; max-height: 52vh; contain: content; overscroll-behavior: contain; } table { width: 100%; border-collapse: collapse; }
   th { position: sticky; top: 0; background: #ffffff; font-size: 11px; color: var(--muted); text-align: left; padding: 6px 10px; white-space: nowrap; z-index: 1; }
   td { padding: 5px 10px; border-top: 1px solid #ececec; white-space: nowrap; }
   tr.anom td { background: #fff6f5; } tbody tr:hover td { background: #f6f6f6; }
@@ -62,17 +67,18 @@
   @media (max-width: 620px) { .tiles { grid-template-columns: 1fr 1fr; } .wrapc, header.top { padding-left: 16px; padding-right: 16px; } }
 </style>
 </head><body>
-<header class="top">
+<header class="top whead">
   <div class="hrow"><div class="hl"><a class="back" href="index.html">← Retour aux prototypes</a><h1>GÉOS · Tableau de bord Interco</h1></div></div>
   <div class="subline"><p id="coline"></p><span id="mkv"></span></div>
-  <div class="fl" id="fl"></div></header>
+</header>
+<div class="fbar fl" id="fl"></div>
 <div class="wrapc"><div class="tiles" id="tiles"></div><div class="row2" id="row2"></div><div class="panel tablep" id="tbl"></div></div>
 <div class="proto-tag">Prototype 2 · Dashboard Tiles · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612041329"></script><script src="shared/geos-ui.js?v=202612041329"></script><script src="shared/geos-export.js?v=202612041329"></script>
+<script src="shared/geos-data.js?v=202612051200"></script><script src="shared/geos-ui.js?v=202612051200"></script><script src="shared/geos-export.js?v=202612051200"></script><script src="shared/geos-fields.js?v=202612051200"></script>
 <script>
-const G = GEOS, U = GEOSUI, X = GEOSX;
+const G = GEOS, U = GEOSUI, X = GEOSX, F = GEOSF;
 let cat = "HF_PROJ", mode = "detail", sel = new Set(), rows = [];
-const f = { from: "2026-09-01", to: "2026-11-30", company: "ALL", office: "ALL", status: "ALL", q: "" };
+const f = { from: "2026-09-01", to: "2026-11-30", company: "ALL", office: "ALL", empOffice: "ALL", employee: "", status: "ALL", q: "" };
 const $ = (s) => document.querySelector(s);
 const ICONS = {
   clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -89,46 +95,74 @@ const saveVisible = () => visibleFor(cat).save();
 /* ---------- header filters (built once) ---------- */
 $("#mkv").outerHTML = X.markupBadge();
 $("#coline").textContent = X.COMPANIES_LINE;
-$("#fl").innerHTML = `<input type="date" data-f="from" value="${f.from}" aria-label="Du"><input type="date" data-f="to" value="${f.to}" aria-label="Au">
+const OFF = Object.keys(G.OFFICES);
+$("#fl").innerHTML = `<button id="dr"></button>
   <select data-f="company" aria-label="Compagnie"><option value="ALL">Toutes compagnies</option><option value="QC-LV">Québec</option><option value="SAG">Saguenay</option></select>
-  <select data-f="office" aria-label="Bureau"><option value="ALL">Tous bureaux</option>${Object.keys(G.OFFICES).map(o=>`<option>${o}</option>`).join("")}</select>
+  <select data-f="office" aria-label="Bureau projet"><option value="ALL">Bureau projet : tous</option>${OFF.map(o=>`<option value="${o}">${o}</option>`).join("")}</select>
+  <select data-f="empOffice" aria-label="Bureau des employés"><option value="ALL">Bureau employé : tous</option>${OFF.map(o=>`<option value="${o}">${o}</option>`).join("")}</select>
+  <button id="emp"></button>
   <select data-f="status" aria-label="Statut">${["ALL","À facturer","Anomalie","Facturé"].map(s=>`<option value="${s}">${s==="ALL"?"Tous statuts":s}</option>`).join("")}</select>
-  <input data-f="q" placeholder="Projet / employé" autocomplete="off" aria-label="Recherche">`;
+  <input data-f="q" type="search" placeholder="Projet / employé" autocomplete="off" aria-label="Recherche">`;
 const refresh = U.frame(() => renderAll());
+F.dateRange($("#dr"), { from: f.from, to: f.to, onChange: (a, b) => { f.from = a; f.to = b; refresh(); } });
+F.lookup($("#emp"), { placeholder: "Employé", title: "Employés", items: F.employeeItems(), value: f.employee, onChange: (v) => { f.employee = v; refresh(); } });
 $("#fl").addEventListener("change", (e) => { const k = e.target.dataset.f; if (k && k !== "q") { f[k] = e.target.value; refresh(); } });
 const onSearch = U.debounce(refresh, 160);
 $("#fl").addEventListener("input", (e) => { if (e.target.dataset.f === "q") { f.q = e.target.value; onSearch(); } });
 
 /* ---------- list shell (built once) ---------- */
 $("#tbl").innerHTML = `<div class="bar">
-    <div class="bl"><div class="seg"><button class="on" data-m="detail">Détail</button><button data-m="sum">Sommaire Bureau × Secteur</button></div><span class="count" id="count"></span></div>
+    <div class="bl"><div class="seg" id="seg"><span class="segi"></span><button class="on" data-m="detail">Détail</button><button data-m="sum">Sommaire Bureau × Secteur</button></div><span class="count" id="count"></span></div>
     <div class="br"><button class="btn" id="xls">${X.DL} Exporter</button><button class="btn primary" id="bill"></button></div></div>
   <div class="tbl"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
 `;
 
+/* ---------- tiles + insight panels: built once, then updated in place (no re-layout, GPU-only motion) ---------- */
+const DIRS = [["SAG→QC-LV", "var(--geos-sag)"], ["QC-LV→SAG", "var(--geos-qc)"], ["Reclass. QC", "var(--geos-warn)"]];
+const fixes = ["Plus d'erreur « 2 organisations similaires »", "Indicateur « Facturé » mis à jour après succès", "Colonnes vides (Type de mandat, Tâches) retirées", "Regroupement Bureau + Secteur, même compte"];
+$("#tiles").innerHTML = G.CATS.map(c => `<button class="tile ${cat===c.key?"on":""}" data-c="${c.key}" aria-pressed="${cat===c.key}"><div class="th"><span class="ic">${ICONS[CAT_ICON[c.key]]}</span><h3>${c.label}</h3></div><div class="en">${c.en}</div>
+  <div class="amt" data-v="0">${G.money(0)}</div><div class="meta"><span class="n"></span><b class="a"></b></div></button>`).join("");
+$("#row2").innerHTML = `
+  <div class="panel"><div class="ph"><h4>À facturer par direction</h4><span class="tot" id="dtot"></span></div>
+    ${DIRS.map(([l, c], i) => `<div class="irow dir"><span class="lab">${l}</span><div class="trk"><div class="fill" id="fill${i}" style="background:${c}"></div></div><span class="v" id="dv${i}"></span></div>`).join("")}
+    <div class="pf"><button class="btn" id="rcbtn"></button></div></div>
+  <div class="panel"><div class="ph"><h4>Par bureau du projet</h4><span class="tot" id="otot"></span></div><div id="offs"></div></div>
+  <div class="panel"><div class="ph"><h4>Correctifs inclus</h4><span class="tot">${fixes.length}</span></div>
+    ${fixes.map(t => `<div class="irow fix"><span class="ok">✓</span><span title="${U.esc(t)}">${t}</span></div>`).join("")}</div>`;
+const tileEls = Object.fromEntries([...document.querySelectorAll(".tile")].map(t => [t.dataset.c, t]));
+
+/* count-up on amounts, driven by rAF so it follows the display refresh rate (60/120 Hz) */
+function tween(el, to) {
+  const from = Number(el.dataset.v || 0); el.dataset.v = to;
+  if (from === to) { el.textContent = G.money(to); return; }
+  cancelAnimationFrame(el._raf); const t0 = performance.now(), D = 260;
+  const step = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = G.money(G.round2(from + (to - from) * e)); if (k < 1) el._raf = requestAnimationFrame(step); };
+  el._raf = requestAnimationFrame(step);
+}
+function selectTile(c) { for (const k in tileEls) { const on = k === c; tileEls[k].classList.toggle("on", on); tileEls[k].setAttribute("aria-pressed", on); } }
+
 function renderAll() {
   const all = G.enrich();
   const T = G.totals(G.applyFilters(all, { ...f, status: "ALL" }));
-  $("#tiles").innerHTML = G.CATS.map(c => { const s = T.byCat[c.key] || {count:0,toBill:0,anomalies:0};
-    return `<button class="tile ${cat===c.key?"on":""}" data-c="${c.key}" aria-pressed="${cat===c.key}"><div class="th"><span class="ic">${ICONS[CAT_ICON[c.key]]}</span><h3>${c.label}</h3></div><div class="en">${c.en}</div>
-      <div class="amt">${G.money(s.toBill)}</div><div class="meta"><span>${s.count} lignes</span><b class="${s.anomalies?"bad":""}">${s.anomalies} anomalie${s.anomalies>1?"s":""}</b></div></button>`; }).join("");
+  G.CATS.forEach(c => { const s = T.byCat[c.key] || {count:0,toBill:0,anomalies:0}, t = tileEls[c.key];
+    tween(t.querySelector(".amt"), s.toBill);
+    t.querySelector(".n").textContent = `${s.count} lignes`;
+    const a = t.querySelector(".a"); a.textContent = `${s.anomalies} anomalie${s.anomalies>1?"s":""}`; a.classList.toggle("bad", !!s.anomalies); });
+  selectTile(cat);
 
   const catRows = G.applyFilters(all, { ...f, cat });
   const ct = G.totals(catRows);
   const rc = G.buildReclass(G.applyFilters(all, f));
-  const max = Math.max(1, ...Object.values(ct.byDir), rc.total);
+  const vals = [ct.byDir["SAG→QC-LV"] || 0, ct.byDir["QC-LV→SAG"] || 0, rc.total];
+  const max = Math.max(1, ...vals);
+  $("#dtot").textContent = G.money(ct.toBill);
+  vals.forEach((v, i) => { $("#fill" + i).style.transform = `scaleX(${v / max})`; $("#dv" + i).textContent = G.money(v); });
+  const rb = $("#rcbtn"); rb.disabled = !rc.entries.length; rb.textContent = `⇄ Générer l'écriture de reclassement (${rc.entries.length})`;
   const byOffice = {}; catRows.forEach(r => { if (r.status === "À facturer") byOffice[r.office] = G.round2((byOffice[r.office]||0) + r.amount); });
   const offices = Object.entries(byOffice).sort((a, b) => b[1] - a[1]);
-  const dirRows = [["SAG→QC-LV", ct.byDir["SAG→QC-LV"] || 0, "var(--geos-sag)"], ["QC-LV→SAG", ct.byDir["QC-LV→SAG"] || 0, "var(--geos-qc)"], ["Reclass. QC", rc.total, "var(--geos-warn)"]];
-  const fixes = ["Plus d'erreur « 2 organisations similaires »", "Indicateur « Facturé » mis à jour après succès", "Colonnes vides (Type de mandat, Tâches) retirées", "Regroupement Bureau + Secteur, même compte"];
-  $("#row2").innerHTML = `
-    <div class="panel"><div class="ph"><h4>À facturer par direction</h4><span class="tot">${G.money(ct.toBill)}</span></div>
-      ${dirRows.map(([l, v, c]) => `<div class="irow dir"><span class="lab">${l}</span><div class="trk"><div class="fill" style="width:${v/max*100}%;background:${c}"></div></div><span class="v">${G.money(v)}</span></div>`).join("")}
-      <div class="pf"><button class="btn" id="rcbtn" ${rc.entries.length ? "" : "disabled"}>⇄ Générer l'écriture de reclassement (${rc.entries.length})</button></div></div>
-    <div class="panel"><div class="ph"><h4>Par bureau du projet</h4><span class="tot">${offices.length} bureau${offices.length>1?"x":""}</span></div>
-      ${offices.map(([o, v]) => { const co = G.OFFICES[o]?.company || ""; return `<div class="irow off"><span class="lab">${o}</span><span class="chipco ${co}">${co}</span><span class="v">${G.money(v)}</span></div>`; }).join("") || `<div class="empty">Rien à facturer</div>`}</div>
-    <div class="panel"><div class="ph"><h4>Correctifs inclus</h4><span class="tot">${fixes.length}</span></div>
-      ${fixes.map(t => `<div class="irow fix"><span class="ok">✓</span><span title="${U.esc(t)}">${t}</span></div>`).join("")}</div>`;
+  $("#otot").textContent = `${offices.length} bureau${offices.length>1?"x":""}`;
+  $("#offs").innerHTML = offices.map(([o, v]) => { const co = G.OFFICES[o]?.company || ""; return `<div class="irow off"><span class="lab">${o}</span><span class="chipco ${co}">${co}</span><span class="v">${G.money(v)}</span></div>`; }).join("") || `<div class="empty">Rien à facturer</div>`;
   renderTable(catRows);
 }
 
@@ -136,6 +170,7 @@ function renderTable(catRows) {
   rows = catRows || G.applyFilters(G.enrich(), { ...f, cat });
   const visible = new Set(rows.map(r => r.id)); sel.forEach(id => { if (!visible.has(id)) sel.delete(id); });
   document.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === mode));
+  moveSeg();
   const tb = $("#tb");
   tb.classList.remove("fade-in"); void tb.offsetWidth; tb.classList.add("fade-in");
   if (mode === "detail") {
@@ -164,8 +199,17 @@ function updateSel() {
   const a = $("#all"); if (a) { a.checked = billable.length > 0 && sel.size === billable.length; a.indeterminate = sel.size > 0 && sel.size < billable.length; }
 }
 
+function moveSeg() {
+  const b = document.querySelector(`#seg [data-m="${mode}"]`), i = document.querySelector("#seg .segi");
+  if (b && i) { i.style.width = b.offsetWidth + "px"; i.style.transform = `translateX(${b.offsetLeft}px)`; }
+}
+window.addEventListener("resize", U.debounce(moveSeg, 100));
+document.fonts?.ready.then(moveSeg);
+
 /* ---------- delegated events ---------- */
-$("#tiles").addEventListener("click", (e) => { const t = e.target.closest("[data-c]"); if (t && t.dataset.c !== cat) { cat = t.dataset.c; sel.clear(); refresh(); } });
+// highlight on pointerdown (instant feedback), then repaint data in the next frame
+$("#tiles").addEventListener("pointerdown", (e) => { const t = e.target.closest("[data-c]"); if (t && e.button === 0) selectTile(t.dataset.c); });
+$("#tiles").addEventListener("click", (e) => { const t = e.target.closest("[data-c]"); if (t && t.dataset.c !== cat) { cat = t.dataset.c; sel.clear(); selectTile(cat); requestAnimationFrame(() => renderAll()); } else if (t) selectTile(cat); });
 $("#row2").addEventListener("click", (e) => { if (e.target.closest("#rcbtn")) U.openPreview(G.applyFilters(G.enrich(), { ...f, cat: "RECLASS" }), refresh); });
 $("#tbl").addEventListener("click", (e) => {
   const m = e.target.closest("[data-m]"); if (m && m.dataset.m !== mode) { mode = m.dataset.m; return renderTable(rows); }
