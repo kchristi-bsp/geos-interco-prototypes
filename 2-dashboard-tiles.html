@@ -3,7 +3,7 @@
 <title>GEOS Interco — Dashboard Tiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612051400">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612051410">
 <style>
   body { font-size: 13px; }
   header.top { padding: 10px 20px 12px; }
@@ -74,7 +74,7 @@
 <div class="fbar fl" id="fl"></div>
 <div class="wrapc"><div class="tiles" id="tiles"></div><div class="row2" id="row2"></div><div class="panel tablep" id="tbl"></div></div>
 <div class="proto-tag">Prototype 2 · Dashboard Tiles · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612051400"></script><script src="shared/geos-ui.js?v=202612051400"></script><script src="shared/geos-export.js?v=202612051400"></script><script src="shared/geos-fields.js?v=202612051400"></script>
+<script src="shared/geos-data.js?v=202612051410"></script><script src="shared/geos-ui.js?v=202612051410"></script><script src="shared/geos-export.js?v=202612051410"></script><script src="shared/geos-fields.js?v=202612051410"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX, F = GEOSF;
 let cat = "HF_PROJ", mode = "detail", sel = new Set(), rows = [];
@@ -100,8 +100,7 @@ $("#fl").innerHTML = `<button id="dr"></button>
   <select data-f="company" aria-label="Compagnie"><option value="ALL">Toutes compagnies</option><option value="QC-LV">Québec</option><option value="SAG">Saguenay</option></select>
   <select data-f="office" aria-label="Bureau projet"><option value="ALL">Bureau projet : tous</option>${OFF.map(o=>`<option value="${o}">${o}</option>`).join("")}</select>
   <button id="emp"></button>
-  <select data-f="status" aria-label="Statut">${["ALL","À facturer","Anomalie","Facturé"].map(s=>`<option value="${s}">${s==="ALL"?"Tous statuts":s}</option>`).join("")}</select>
-  <input data-f="q" type="search" placeholder="Projet / employé" autocomplete="off" aria-label="Recherche">`;
+  <select data-f="status" aria-label="Statut">${["ALL","À facturer","Anomalie","Facturé"].map(s=>`<option value="${s}">${s==="ALL"?"Tous statuts":s}</option>`).join("")}</select>`;
 const refresh = U.frame(() => renderAll());
 F.dateRange($("#dr"), { from: f.from, to: f.to, onChange: (a, b) => { f.from = a; f.to = b; refresh(); } });
 F.employeeLookup($("#emp"), f, () => refresh());

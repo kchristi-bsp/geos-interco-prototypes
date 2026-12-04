@@ -3,7 +3,7 @@
 <title>GEOS Interco — Split Pane</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612051400">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612051410">
 <style>
   html, body { height: 100%; } body { display: flex; flex-direction: column; font-size: 13px; }
   .hd { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
@@ -48,7 +48,7 @@
 <div class="split"><div class="left" id="left"></div><div class="right" id="right"></div></div>
 <div class="foot" id="foot"></div>
 <div class="proto-tag" style="bottom:52px">Prototype 3 · Split Pane · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612051400"></script><script src="shared/geos-ui.js?v=202612051400"></script><script src="shared/geos-export.js?v=202612051400"></script><script src="shared/geos-fields.js?v=202612051400"></script>
+<script src="shared/geos-data.js?v=202612051410"></script><script src="shared/geos-ui.js?v=202612051410"></script><script src="shared/geos-export.js?v=202612051410"></script><script src="shared/geos-fields.js?v=202612051410"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX, F = GEOSF;
 let cat = "HF_PROJ", key = null, checked = new Set(), rows = [], groups = {}, lines = [];
@@ -62,8 +62,7 @@ $("#subline").innerHTML = `<p>${X.COMPANIES_LINE}</p>${X.markupBadge()}`;
 $("#tb").innerHTML = `<input type="date" data-f="from" value="${f.from}" aria-label="Du"><input type="date" data-f="to" value="${f.to}" aria-label="Au">
   <select data-f="company" aria-label="Compagnie"><option value="ALL">Toutes compagnies</option><option value="QC-LV">Québec (QC-LV)</option><option value="SAG">Saguenay (SAG)</option></select>
   <select data-f="office" aria-label="Bureau"><option value="ALL">Tous bureaux</option>${Object.keys(G.OFFICES).map(o=>`<option>${o}</option>`).join("")}</select>
-  <button id="emp"></button>
-  <input data-f="q" placeholder="Projet" style="flex:1;min-width:140px" autocomplete="off" aria-label="Recherche">`;
+  <button id="emp"></button>`;
 $("#tabs").innerHTML = [...G.CATS.map(c=>[c.key, c.label]), ["RECLASS","⇄ Reclassement"]].map(([k,l]) => `<button class="${cat===k?"on":""}" data-c="${k}">${l}</button>`).join("");
 const refresh = U.frame(() => renderAll());
 F.employeeLookup($("#emp"), f, () => { key = null; refresh(); });

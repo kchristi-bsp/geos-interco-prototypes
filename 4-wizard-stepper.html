@@ -3,7 +3,7 @@
 <title>GEOS Interco — Wizard Stepper</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612051400">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612051410">
 <style>
   body { font-size: 13px; }
   .shell { max-width: 1120px; margin: 0 auto; padding: 14px 16px 50px; }
@@ -41,7 +41,7 @@
   <div class="steps" id="steps"></div><div class="card" id="card"></div>
 </div>
 <div class="proto-tag">Prototype 4 · Wizard Stepper · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612051400"></script><script src="shared/geos-ui.js?v=202612051400"></script><script src="shared/geos-export.js?v=202612051400"></script><script src="shared/geos-fields.js?v=202612051400"></script>
+<script src="shared/geos-data.js?v=202612051410"></script><script src="shared/geos-ui.js?v=202612051410"></script><script src="shared/geos-export.js?v=202612051410"></script><script src="shared/geos-fields.js?v=202612051410"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX, F = GEOSF;
 let step = 1, cats = new Set(["HF_PROJ"]), sel = new Set(), result = null, withReclass = false, list = [];
@@ -64,8 +64,7 @@ function render() {
       <label>Compagnie<select data-f="company"><option value="ALL">Toutes</option><option value="QC-LV" ${f.company==="QC-LV"?"selected":""}>Québec (QC-LV)</option><option value="SAG" ${f.company==="SAG"?"selected":""}>Saguenay (SAG)</option></select></label>
       <label>Direction<select data-f="direction"><option value="ALL">Les deux</option>${G.DIRECTIONS.map(d=>`<option ${f.direction===d?"selected":""}>${d}</option>`).join("")}</select></label>
       <label>Bureau projet<select data-f="office"><option value="ALL">Tous</option>${Object.keys(G.OFFICES).map(o=>`<option ${f.office===o?"selected":""}>${o}</option>`).join("")}</select></label>
-      <label>Employé<button id="emp"></button></label>
-      <label>Projet<input data-f="q" value="${U.esc(f.q)}" placeholder="Q-0639" autocomplete="off"></label></div>
+      <label>Employé<button id="emp"></button></label></div>
       <div class="nav"><span></span><button class="btn primary" id="next" ${cats.size?"":"disabled"}>Suivant →</button></div>`;
     F.employeeLookup($("#emp"), f, () => render());
   } else if (step === 2) {

@@ -3,7 +3,7 @@
 <title>GEOS Interco — Clean Sidebar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612051400">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612051410">
 <style>
   body { font-size: 13px; }
   .app { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 100vh; }
@@ -51,7 +51,7 @@
   <main><div class="topbar"><a class="back" href="index.html">← Retour aux prototypes</a></div><div id="main"></div></main>
 </div>
 <div class="proto-tag">Prototype 1 · Clean Sidebar · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612051400"></script><script src="shared/geos-ui.js?v=202612051400"></script><script src="shared/geos-export.js?v=202612051400"></script><script src="shared/geos-fields.js?v=202612051400"></script>
+<script src="shared/geos-data.js?v=202612051410"></script><script src="shared/geos-ui.js?v=202612051410"></script><script src="shared/geos-export.js?v=202612051410"></script><script src="shared/geos-fields.js?v=202612051410"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX, F = GEOSF;
 let view = "HF_PROJ", sel = new Set(), rows = [];
@@ -91,7 +91,6 @@ function renderView() {
       <label>Bureau projet<select data-f="office"><option value="ALL">Tous</option>${Object.keys(G.OFFICES).map(o=>`<option ${f.office===o?"selected":""}>${o}</option>`).join("")}</select></label>
       ${isHist?"":`<label>Statut<select data-f="status">${["ALL","À facturer","Anomalie","Facturé"].map(s=>`<option value="${s}" ${f.status===s?"selected":""}>${s==="ALL"?"Tous":s}</option>`).join("")}</select></label>`}
       <label>Employé<button id="emp"></button></label>
-      <label style="flex:1">Projet<input data-f="q" value="${U.esc(f.q)}" placeholder="Q-0639, Tremblay…" autocomplete="off"></label>
     </div>
     <div class="kpis" id="kpis"></div>
     <div class="card"><div class="bar"><span class="count" id="count"></span>

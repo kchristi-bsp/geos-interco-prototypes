@@ -3,7 +3,7 @@
 <title>GEOS Interco — Compact Table</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="shared/geos-base.css?v=202612051400">
+<link rel="stylesheet" href="shared/geos-base.css?v=202612051410">
 <style>
   html, body { height: 100%; } body { font-size: 12.5px; display: flex; flex-direction: column; }
   .hd { display: flex; align-items: center; gap: 12px; padding: 8px 12px; flex-wrap: wrap; }
@@ -38,7 +38,7 @@
 <div class="tw"><table id="t"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
 <div class="foot" id="foot"></div>
 <div class="proto-tag" style="bottom:50px">Prototype 5 · Compact Table · <a href="index.html">galerie</a></div>
-<script src="shared/geos-data.js?v=202612051400"></script><script src="shared/geos-ui.js?v=202612051400"></script><script src="shared/geos-export.js?v=202612051400"></script><script src="shared/geos-fields.js?v=202612051400"></script>
+<script src="shared/geos-data.js?v=202612051410"></script><script src="shared/geos-ui.js?v=202612051410"></script><script src="shared/geos-export.js?v=202612051410"></script><script src="shared/geos-fields.js?v=202612051410"></script>
 <script>
 const G = GEOS, U = GEOSUI, X = GEOSX, F = GEOSF;
 const cats = new Set([...G.CATS.map(c=>c.key), "RECLASS"]);
@@ -57,7 +57,6 @@ $("#top").innerHTML = `<button id="dr"></button>
   <button id="emp"></button>
   <select data-f="direction" aria-label="Direction"><option value="ALL">Direction : les deux</option>${G.DIRECTIONS.map(d=>`<option>${d}</option>`).join("")}</select>
   <select data-f="status" aria-label="Statut">${["ALL","À facturer","Anomalie","Facturé"].map(s=>`<option value="${s}">${s==="ALL"?"Statut : tous":s}</option>`).join("")}</select>
-  <input data-f="q" type="search" placeholder="Recherche…" autocomplete="off" aria-label="Recherche">
   <button type="button" class="xbtn" id="xls" title="Exporter la liste (Excel, CSV, TSV, PDF, JSON)">${X.DL} Exporter</button>`;
 F.dateRange($("#dr"), { from: f.from, to: f.to, onChange: (a, b) => { f.from = a; f.to = b; refresh(); } });
 F.employeeLookup($("#emp"), f, () => refresh());
